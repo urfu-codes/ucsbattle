@@ -1,0 +1,14 @@
+---
+import ButtonFilled from "@/components/ui/buttons/ButtonFilled.astro";
+import { Download } from "@lucide/astro";
+
+interface Props {
+  name: string;
+  href: string;
+}
+const { name, href } = Astro.props;
+---
+
+<ButtonFilled name={name} href={href} download={true}>
+  <Download slot="icon" width={20} height={20} />
+</ButtonFilled>

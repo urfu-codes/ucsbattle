@@ -1,0 +1,43 @@
+<script type="module">
+  import Typograf from "typograf";
+
+  const tp = new Typograf({ locale: ["ru", "en-US"] });
+
+  const runTypograf = () => {
+    const walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode(node) {
+          const parent = node.parentElement;
+
+          if (
+            parent &&
+            ["SCRIPT", "STYLE", "CODE", "PRE", "TEXTAREA", "INPUT"].includes(
+              parent.tagName,
+            )
+          ) {
+            return NodeFilter.FILTER_REJECT;
+          }
+
+          if (!node.nodeValue || !node.nodeValue.trim()) {
+            return NodeFilter.FILTER_REJECT;
+          }
+
+          return NodeFilter.FILTER_ACCEPT;
+        },
+      },
+    );
+
+    let node = walker.nextNode();
+    while (node) {
+      if (node.nodeValue) {
+        node.nodeValue = tp.execute(node.nodeValue);
+      }
+      node = walker.nextNode();
+    }
+  };
+
+  document.addEventListener("DOMContentLoaded", () => runTypograf());
+  document.addEventListener("astro:page-load", () => runTypograf());
+</script>

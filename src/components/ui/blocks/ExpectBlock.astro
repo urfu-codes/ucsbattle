@@ -1,0 +1,23 @@
+---
+import { Image } from "astro:assets";
+import AimGreen from "@/assets/icons/aim-green.svg";
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<div
+  class="group grid h-58 w-58 bg-white/20 p-4 transition-all ease-in select-none hover:bg-white/30 hover:transition-all hover:ease-in lg:h-82 lg:w-82"
+>
+  <Image
+    src={AimGreen}
+    decoding="async"
+    loading="eager"
+    draggable="false"
+    class="h-5 w-5 transition-all ease-in group-hover:h-10 group-hover:w-10 group-hover:transition-all group-hover:ease-in lg:h-10 lg:w-10 lg:group-hover:h-20 lg:group-hover:w-20"
+    alt="Зеленая иконка, похожая на мишень"
+  />
+  <p class="grid self-end text-lg lg:text-2xl">{title}</p>
+</div>

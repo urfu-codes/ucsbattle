@@ -1,0 +1,21 @@
+---
+interface Props {
+  name: string;
+  href: string;
+  download?: boolean;
+}
+const { name, href, download } = Astro.props;
+---
+
+<a
+  href={href}
+  class="grid w-fit rounded-tr-2xl rounded-bl-2xl border-2 border-white px-5 py-4 transition-colors ease-in select-none hover:cursor-pointer hover:border-green hover:bg-white/10 hover:backdrop-blur-xs hover:transition-colors hover:ease-in"
+  {...download ? { download } : {}}
+>
+  <button
+    class="grid grid-flow-col items-center gap-2.5 font-medium text-white select-none hover:cursor-pointer"
+  >
+    <slot name="icon" />
+    {name}
+  </button>
+</a>

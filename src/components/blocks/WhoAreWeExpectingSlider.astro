@@ -1,0 +1,31 @@
+---
+import { WhoAreWeExpecting as titles } from "@/entities/WhoAreWeExpecting";
+import ExpectBlock from "../ui/blocks/ExpectBlock.astro";
+---
+
+<section class="splide w-full overflow-x-hidden" aria-label="Кого ждём?">
+  <div class="splide__track overflow-hidden">
+    <ul class="splide__list grid grid-flow-col gap-3 lg:gap-4">
+      {
+        titles.map((titles) => (
+          <li class="splide__slide">
+            <ExpectBlock title={titles.title} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  import Splide from "@splidejs/splide";
+  document.addEventListener("DOMContentLoaded", function () {
+    var splide = new Splide(".splide", {
+      perMove: 1,
+      pagination: false,
+      arrows: false,
+      live: false,
+    });
+    splide.mount();
+  });
+</script>

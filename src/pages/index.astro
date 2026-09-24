@@ -1,11 +1,31 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
+import Layout from "@/layouts/Layout.astro";
+import HeroBG from "@/assets/images/mainpage-hero-background.webp";
+import ButtonFilledDownload from "@/components/buttons/ButtonFilledDownload.astro";
+import ButtonOutlineDownload from "@/components/buttons/ButtonOutlineDownload.astro";
+import ButtonFilled from "@/components/ui/buttons/ButtonFilled.astro";
+import WhoAreWeExpectingSlider from "@/components/blocks/WhoAreWeExpectingSlider.astro";
+import HeroPills from "@/components/blocks/HeroPills.astro";
+import Section from "@/components/blocks/Section.astro";
 // Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
 <Layout>
-	<Welcome />
+  <Section
+    class="bg-[url(../assets/images/mainpage-hero-background-mobile.webp)] bg-cover sm:bg-[url(../assets/images/mainpage-hero-background-tablet.webp)] lg:bg-[url(../assets/images/mainpage-hero-background.webp)]"
+  >
+    <div class="flex flex-col justify-end gap-10">
+      <div class="grid gap-6">
+        <HeroPills />
+        <h1 class="font-hooskai text-[80px]/[100%] tracking-[-5%]">
+          Уральский&nbsp;фестиваль кибербезопасности
+        </h1>
+        <h4 class="text-[32px]/[140%]">
+          Знать угрозы. Уметь защищаться. Жить в безопасном цифровом мире
+        </h4>
+      </div>
+      <ButtonFilled name="Зарегистрироваться" href="/competition" />
+    </div>
+  </Section>
 </Layout>

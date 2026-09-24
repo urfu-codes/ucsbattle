@@ -1,0 +1,20 @@
+---
+import Container from "@/components/container/Container.astro";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<section
+  class:list={[
+    "relative right-1/2 left-1/2 mx-[-50vw] min-h-dvh w-screen",
+    className,
+  ]}
+>
+  <Container>
+    <slot />
+  </Container>
+</section>

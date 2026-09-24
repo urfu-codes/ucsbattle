@@ -1,0 +1,16 @@
+---
+import Pill from "@/components/ui/pills/Pill.astro";
+import { Clock, MapPin } from "@lucide/astro";
+---
+
+<div class="flex flex-wrap gap-2 lg:gap-4">
+  <Pill title="Ноябрь 2026">
+    <Clock slot="icon" class="h-4 w-4 lg:h-6 lg:w-6" width={24} height={24} />
+  </Pill>
+  <Pill title="Екатеринбург">
+    <MapPin slot="icon" class="h-4 w-4 lg:h-6 lg:w-6" width={24} height={24} />
+  </Pill>
+  <Pill title="Кампус УрФУ Новокольцовский">
+    <MapPin slot="icon" class="h-4 w-4 lg:h-6 lg:w-6" width={24} height={24} />
+  </Pill>
+</div>
