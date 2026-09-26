@@ -5,9 +5,9 @@ interface Props {
 const { title } = Astro.props;
 ---
 
-<a
+<div
   class="grid grid-flow-col items-center gap-1.5 rounded-full bg-white/20 px-4 py-2.5 text-sm text-nowrap text-white lg:gap-2 lg:px-6 lg:py-4 lg:text-xl"
 >
   <slot name="icon" />
   {title}
-</a>
+</div>

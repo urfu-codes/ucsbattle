@@ -4,6 +4,7 @@
   --font-sans: var(--font-inter), sans-serif;
   --font-hooskai: var(--font-hooskai), monospace;
   --color-green: #0ee986;
+  --color-blue: #135ddc;
   --color-green-hover: #42ffaa;
   --breakpoint-2xl: 87.5rem;
 }
@@ -14,4 +15,16 @@ body {
   color: #ffffff;
   width: 100%;
   height: 100%;
+}
+
+@utility mobile-hide {
+  @media (max-width: calc(40rem - 1px)) {
+    display: none;
+  }
+}
+
+@utility pc-hide {
+  @media (min-width: 40rem) {
+    display: none;
+  }
 }
