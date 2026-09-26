@@ -37,7 +37,7 @@ import AboutFest from "@/assets/images/about-fest.png";
     </div>
   </Section>
   <Section
-    class="relative isolate overflow-hidden py-16 after:pointer-events-none after:absolute after:-bottom-1/2 after:left-1/2 after:-z-10 after:h-242 after:w-145 after:-translate-x-1/2 after:bg-radial after:from-blue after:to-blue/0 after:blur-2xl after:content-[''] sm:after:top-1/2 sm:after:-right-1/2 sm:after:bottom-auto sm:after:left-auto sm:after:h-220 sm:after:w-[1620px] sm:after:translate-x-0 sm:after:-translate-y-1/2 sm:after:blur-[100px]"
+    class="relative isolate overflow-hidden py-10 after:pointer-events-none after:absolute after:-bottom-1/2 after:left-1/2 after:-z-10 after:h-242 after:w-145 after:-translate-x-1/2 after:bg-radial after:from-blue after:to-blue/0 after:blur-2xl after:content-[''] sm:after:top-1/2 sm:after:-right-1/2 sm:after:bottom-auto sm:after:left-auto sm:after:h-175 sm:after:w-200 sm:after:translate-x-0 sm:after:-translate-y-1/2 lg:after:h-220 lg:after:w-[1620px] lg:after:blur-[100px]"
   >
     <div>
       <div class="grid gap-10 sm:grid-cols-2 md:gap-0">
@@ -78,5 +78,24 @@ import AboutFest from "@/assets/images/about-fest.png";
         />
       </div>
     </div>
-  </Section></Layout
->
+  </Section>
+
+  <Section
+    class="grid items-center bg-[url(../assets/images/who-are-we-expecting.webp)] bg-cover bg-center bg-no-repeat py-4 sm:h-dvh lg:aspect-video lg:h-auto lg:min-h-0 lg:bg-size-[100%_auto]"
+  >
+    <div class="grid items-center gap-8 lg:gap-20">
+      <h2
+        class="font-hooskai text-[clamp(1.75rem,1rem+3.3vw,4rem)] leading-[100%] tracking-[-5%] text-wrap uppercase md:text-center"
+      >
+        Кого ждем
+      </h2>
+
+      <WhoAreWeExpectingSlider />
+
+      <h4 class="text-2xl leading-[140%] md:text-center md:text-[2rem]">
+        Приходите со своим интересом — к технологиям, будущей профессии или
+        безопасности близких.
+      </h4>
+    </div>
+  </Section>
+</Layout>

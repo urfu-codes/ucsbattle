@@ -3,12 +3,12 @@ import { WhoAreWeExpecting as titles } from "@/entities/WhoAreWeExpecting";
 import ExpectBlock from "../ui/blocks/ExpectBlock.astro";
 ---
 
-<section class="splide w-full overflow-x-hidden" aria-label="Кого ждём?">
+<section class="splide overflow-hidden" aria-label="Кого ждём?">
   <div class="splide__track overflow-hidden">
-    <ul class="splide__list grid grid-flow-col gap-3 lg:gap-4">
+    <ul class="splide__list flex flex-nowrap gap-3 lg:gap-4">
       {
         titles.map((titles) => (
-          <li class="splide__slide">
+          <li class="splide__slide min-h-57.5 min-w-57.5 lg:max-h-82 lg:max-w-82">
             <ExpectBlock title={titles.title} />
           </li>
         ))
