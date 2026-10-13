@@ -1,0 +1,285 @@
+---
+import Aims from "@assets/icons/2-aims.svg";
+import BlueTeamImage from "@assets/images/blue-team.png";
+import RedTeamImage from "@assets/images/red-team.png";
+import Section from "@components/blocks/Section.astro";
+import ButtonOutlineDownload from "@components/buttons/ButtonOutlineDownload.astro";
+import ButtonFilled from "@components/ui/buttons/ButtonFilled.astro";
+import {
+  CyberExerciseFacts,
+  CyberExerciseTeams,
+} from "@entities/CyberExercises";
+import { Image } from "astro:assets";
+---
+
+<Section
+  id="cyber-exercises"
+  class="relative isolate mb-20 overflow-hidden bg-black text-white md:mb-4"
+>
+  <div class="relative z-10">
+    <div class="cyber-intro">
+      <div class="cyber-intro-heading">
+        <h2
+          class="font-hooskai text-[1.75rem] leading-[1.15] uppercase xl:text-[4rem]"
+        >
+          Киберучения
+        </h2>
+        <p class="max-w-168.25 text-2xl leading-[1.2] xl:text-[2.5rem]">
+          Инфраструктура под атакой. На чьей стороне будешь ты?
+        </p>
+      </div>
+      <p class="cyber-intro-context">
+        Киберучения воспроизводят работу службы информационной безопасности во
+        время реальной атаки.
+      </p>
+      <Image
+        src={Aims}
+        alt=""
+        class="cyber-intro-aims"
+        decoding="async"
+        loading="lazy"
+        draggable="false"
+      />
+      <p class="cyber-intro-description">
+        Участникам предстоит исследовать инфраструктуру, искать уязвимости,
+        обнаруживать угрозы и расследовать инциденты. Результат зависит не
+        только от технических навыков, но и от умения работать в команде,
+        анализировать ситуацию и принимать решения в условиях ограниченного
+        времени.
+      </p>
+    </div>
+
+    <ul class="mt-16 grid gap-6 md:grid-cols-2 xl:mt-20 xl:gap-4">
+      {
+        CyberExerciseTeams.map((team) => (
+          <li>
+            <article
+              class="team-card relative isolate aspect-square overflow-hidden bg-black"
+              data-tone={team.id}
+            >
+              <Image
+                src={team.image === "red" ? RedTeamImage : BlueTeamImage}
+                alt=""
+                class="team-card-image absolute inset-0 size-full object-cover"
+                decoding="async"
+                loading="lazy"
+                draggable="false"
+              />
+              <div class="team-card-glow" aria-hidden="true" />
+              <div class="team-card-shade" aria-hidden="true" />
+              <div class="team-card-content">
+                <header class="grid gap-1 xl:gap-2">
+                  <h3 class="font-hooskai text-[1.1607rem] leading-[1.15] uppercase xl:text-[2.5rem]">
+                    {team.title}
+                  </h3>
+                  <p class="team-card-subtitle text-[0.6964rem] leading-[1.4] text-white/60 xl:text-2xl">
+                    {team.subtitle}
+                  </p>
+                </header>
+                <p class="text-[0.9286rem] leading-[1.4] xl:text-[2rem]">
+                  {team.description}
+                </p>
+              </div>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+
+    <dl
+      class="mt-16 grid gap-3 sm:grid-cols-2 md:grid-cols-4 xl:mt-20 xl:gap-4"
+    >
+      {
+        CyberExerciseFacts.map(({ label, value }) => (
+          <div class="grid min-h-0 content-between gap-1 bg-neutral-800 p-4 xl:min-h-40">
+            <dt class="text-lg leading-6.25 text-white/50">{label}</dt>
+            <dd class="text-lg leading-6.25">{value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <div
+      class="mt-8 flex flex-col items-start gap-3 text-lg leading-[1.2] sm:flex-row xl:mt-10 xl:gap-4"
+    >
+      <ButtonFilled
+        name="Зарегистрировать команду"
+        href="#registration"
+        labelClass="text-lg leading-[1.2]"
+      />
+      <ButtonOutlineDownload
+        name="Скачать положение"
+        disabled
+        title="Файл положения ещё не добавлен"
+      />
+    </div>
+  </div>
+</Section>
+
+<style>
+  .cyber-intro {
+    display: grid;
+    grid-template-areas:
+      "heading"
+      "context"
+      "description";
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1rem;
+  }
+
+  .cyber-intro-heading {
+    grid-area: heading;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .cyber-intro-context {
+    grid-area: context;
+    color: rgb(255 255 255 / 50%);
+    font-size: 1rem;
+    line-height: 1.375;
+  }
+
+  .cyber-intro-aims {
+    display: none;
+  }
+
+  .cyber-intro-description {
+    grid-area: description;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    margin-top: 1.5rem;
+  }
+
+  .team-card-content {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.5rem;
+  }
+
+  .team-card-subtitle {
+    max-width: 12.390625rem;
+  }
+
+  .team-card-image {
+    filter: brightness(1);
+    transition:
+      filter 450ms ease,
+      transform 600ms ease;
+  }
+
+  .team-card-glow {
+    position: absolute;
+    z-index: 5;
+    inset: -10%;
+    background: radial-gradient(
+      ellipse at center,
+      rgb(229 33 66 / 32%) 0%,
+      transparent 68%
+    );
+    filter: blur(1.5rem);
+    opacity: 0.7;
+    transform: scale(1.08);
+    transition:
+      opacity 450ms ease,
+      transform 600ms ease;
+  }
+
+  .team-card[data-tone="blue"] .team-card-glow {
+    background: radial-gradient(
+      ellipse at center,
+      rgb(19 93 220 / 38%) 0%,
+      transparent 68%
+    );
+  }
+
+  .team-card-shade {
+    position: absolute;
+    z-index: 10;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgb(0 0 0 / 70%) 0%,
+      transparent 45%,
+      rgb(0 0 0 / 45%) 100%
+    );
+  }
+
+  @media (min-width: 80rem) {
+    .cyber-intro {
+      grid-template-areas:
+        "heading context"
+        "description .";
+      grid-template-columns: minmax(0, 902px) minmax(0, 1fr);
+      column-gap: 15px;
+      row-gap: 5rem;
+    }
+
+    .cyber-intro-heading {
+      gap: 1.5rem;
+    }
+
+    .cyber-intro-context {
+      align-self: start;
+      font-size: 1.5rem;
+      line-height: 34px;
+    }
+
+    .cyber-intro-aims {
+      display: block;
+      position: absolute;
+      top: 13.5625rem;
+      right: 8.375rem;
+      width: 15.125rem;
+      height: auto;
+    }
+
+    .cyber-intro-description {
+      max-width: 42.0625rem;
+      font-size: 1.5rem;
+      line-height: 34px;
+      margin-top: 0;
+    }
+
+    .team-card-subtitle {
+      max-width: 26.6875rem;
+    }
+
+    .team-card-content {
+      padding: 1rem;
+    }
+  }
+
+  @media (min-width: 64rem) and (hover: hover) {
+    .team-card-image {
+      filter: brightness(0.72);
+    }
+
+    .team-card-glow {
+      opacity: 0.9;
+      transform: scale(1.08);
+    }
+
+    .team-card:hover .team-card-image {
+      filter: brightness(1.08);
+      transform: scale(1.025);
+    }
+
+    .team-card:hover .team-card-glow {
+      opacity: 0.3;
+      transform: scale(0.72);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .team-card-image,
+    .team-card-glow {
+      transition: none;
+    }
+  }
+</style>

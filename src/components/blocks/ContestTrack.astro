@@ -1,0 +1,50 @@
+---
+import Aims from "@assets/icons/3-aims.svg";
+import Section from "@components/blocks/Section.astro";
+import ContestTrackCard from "@components/ui/blocks/ContestTrackCard.astro";
+import ButtonFilled from "@components/ui/buttons/ButtonFilled.astro";
+import { ContestTracks } from "@entities/ContestTrack";
+import { Image } from "astro:assets";
+---
+
+<Section class="bg-white py-10 text-black lg:py-20">
+  <div class="grid gap-8 lg:gap-10">
+    <div class="relative grid gap-4">
+      <Image
+        src={Aims}
+        alt=""
+        class="absolute top-0 right-0 hidden h-auto w-44 lg:block"
+        decoding="async"
+        loading="lazy"
+        draggable="false"
+      />
+      <h2
+        class="max-w-[75%] font-hooskai text-[clamp(1.75rem,1rem+3.3vw,4rem)] leading-[100%] tracking-[-5%] text-wrap uppercase"
+      >
+        Соревнова&shy;тельный трек
+      </h2>
+      <p class="max-w-lg leading-[140%]">
+        Для студентов, которым интересно проверить знания в деле, на фестивале
+        пройдут соревнования по кибербезопасности и безопасной разработке
+      </p>
+    </div>
+
+    <ul class="grid gap-4 md:grid-cols-2">
+      {
+        ContestTracks.map((track) => (
+          <li>
+            <ContestTrackCard {...track} />
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="grid justify-items-center gap-6 text-center">
+      <p class="text-2xl leading-[140%]">
+        Подробности, требования к участникам и регистрация <br />— на отдельной
+        странице соревнований
+      </p>
+      <ButtonFilled name="Выбрать соревнования" href="/contest" />
+    </div>
+  </div>
+</Section>

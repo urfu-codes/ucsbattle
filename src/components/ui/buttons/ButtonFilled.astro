@@ -3,17 +3,25 @@ interface Props {
   name: string;
   href: string;
   download?: boolean;
+  labelClass?: string;
+  class?: string;
 }
-const { name, href, download } = Astro.props;
+const { name, href, download, labelClass, class: className } = Astro.props;
 ---
 
 <a
   href={href}
-  class="grid h-fit w-fit rounded-tr-2xl rounded-bl-2xl bg-green px-5 py-4 transition-colors ease-in select-none hover:cursor-pointer hover:bg-green-hover hover:transition-colors hover:ease-in"
+  class:list={[
+    "grid h-fit w-fit rounded-tr-2xl rounded-bl-2xl bg-green px-5 py-4 transition-colors ease-in select-none hover:cursor-pointer hover:bg-green-hover hover:transition-colors hover:ease-in",
+    className,
+  ]}
   {...download ? { download } : {}}
 >
   <button
-    class="grid grid-flow-col items-center gap-2.5 font-medium text-black hover:cursor-pointer"
+    class:list={[
+      "grid grid-flow-col items-center gap-2.5 font-medium text-black hover:cursor-pointer",
+      labelClass,
+    ]}
   >
     <slot name="icon" />
     {name}

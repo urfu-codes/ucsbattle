@@ -13,9 +13,10 @@
 
           if (
             parent &&
-            ["SCRIPT", "STYLE", "CODE", "PRE", "TEXTAREA", "INPUT"].includes(
-              parent.tagName,
-            )
+            (parent.closest('[data-typograf="off"]') ||
+              ["SCRIPT", "STYLE", "CODE", "PRE", "TEXTAREA", "INPUT"].includes(
+                parent.tagName,
+              ))
           ) {
             return NodeFilter.FILTER_REJECT;
           }

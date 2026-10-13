@@ -1,14 +1,36 @@
 ---
-import ButtonOutline from "@/components/ui/buttons/ButtonOutline.astro";
+import ButtonOutline from "@components/ui/buttons/ButtonOutline.astro";
 import { Download } from "@lucide/astro";
 
 interface Props {
   name: string;
-  href: string;
+  href?: string;
+  disabled?: boolean;
+  title?: string;
+  compact?: boolean;
+  labelClass?: string;
+  class?: string;
 }
-const { name, href } = Astro.props;
+const {
+  name,
+  href,
+  disabled = false,
+  title,
+  compact = false,
+  labelClass,
+  class: className,
+} = Astro.props;
 ---
 
-<ButtonOutline name={name} href={href} download={true}>
-  <Download slot="icon" width={20} height={20} />
+<ButtonOutline
+  name={name}
+  href={href}
+  download={true}
+  disabled={disabled || !href}
+  title={title}
+  compact={compact}
+  labelClass={labelClass}
+  class={className}
+>
+  <Download slot="icon" width={compact ? 16 : 20} height={compact ? 16 : 20} />
 </ButtonOutline>

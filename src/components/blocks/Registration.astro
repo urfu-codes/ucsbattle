@@ -1,0 +1,547 @@
+---
+import Section from "@components/blocks/Section.astro";
+---
+
+<>
+  <Section id="registration" class="py-10 lg:py-12">
+    <div class="grid min-w-0 grid-cols-1 gap-10 lg:-mx-7 lg:gap-20">
+      <div
+        class="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-[1fr_443px] lg:items-center lg:gap-15"
+      >
+        <div class="grid min-w-0 grid-cols-1 gap-5 lg:gap-6">
+          <h2
+            class="font-hooskai text-[2rem] leading-[100%] uppercase lg:text-[4rem]"
+            data-registration-heading
+          >
+            Регистрация
+          </h2>
+          <p
+            class="max-w-170 text-lg leading-[140%] lg:text-2xl"
+            data-registration-intro
+          >
+            Приходите с друзьями, одногруппниками, коллегами или самостоятельно.
+            На фестивале будет повод познакомиться, найти общие интересы и
+            попробовать что-то новое
+          </p>
+        </div>
+        <p class="text-2xl leading-[120%] opacity-50 lg:text-[2.5rem]">
+          Встретимся по эту сторону экрана!
+        </p>
+      </div>
+
+      <form class="grid min-w-0 grid-cols-1 gap-6" data-registration-form>
+        <h3 class="text-lg leading-[140%] lg:text-2xl">
+          Форма регистрации посетителя фестиваля:
+        </h3>
+        <div
+          class="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4"
+        >
+          <label class="registration-label">
+            <span class="sr-only">Фамилия</span>
+            <input
+              class="registration-field"
+              id="registration-last-name"
+              name="lastName"
+              placeholder="Фамилия"
+              autocomplete="family-name"
+              aria-describedby="registration-last-name-error"
+              required
+            />
+            <span
+              class="registration-error"
+              id="registration-last-name-error"
+              data-error-for="lastName"></span>
+          </label>
+          <label class="registration-label">
+            <span class="sr-only">Имя</span>
+            <input
+              class="registration-field"
+              id="registration-first-name"
+              name="firstName"
+              placeholder="Имя"
+              autocomplete="given-name"
+              aria-describedby="registration-first-name-error"
+              required
+            />
+            <span
+              class="registration-error"
+              id="registration-first-name-error"
+              data-error-for="firstName"></span>
+          </label>
+          <label class="grid min-w-0">
+            <span class="sr-only">Отчество</span>
+            <input
+              class="registration-field"
+              id="registration-middle-name"
+              name="middleName"
+              placeholder="Отчество"
+              autocomplete="additional-name"
+            />
+          </label>
+          <label class="grid min-w-0">
+            <span class="sr-only">E-mail</span>
+            <input
+              class="registration-field"
+              id="registration-email"
+              name="email"
+              type="email"
+              placeholder="E-mail"
+              autocomplete="email"
+              aria-describedby="registration-email-error"
+              required
+              maxlength="254"
+            />
+            <span
+              class="registration-error"
+              id="registration-email-error"
+              data-error-for="email"></span>
+          </label>
+          <label class="registration-label">
+            <span class="sr-only">Телефон</span>
+            <input
+              class="registration-field"
+              id="registration-phone"
+              name="phone"
+              type="text"
+              inputmode="tel"
+              placeholder="Телефон"
+              autocomplete="tel"
+              aria-describedby="registration-phone-error"
+            />
+            <span
+              class="registration-error"
+              id="registration-phone-error"
+              data-error-for="phone"></span>
+          </label>
+          <label class="grid min-w-0">
+            <span class="sr-only">Город</span>
+            <input
+              class="registration-field"
+              id="registration-city"
+              name="city"
+              placeholder="Город"
+              autocomplete="address-level2"
+            />
+          </label>
+          <label class="grid min-w-0 sm:col-span-2 lg:col-span-1">
+            <span class="sr-only">Учебное заведение</span>
+            <input
+              class="registration-field"
+              id="registration-education"
+              name="education"
+              placeholder="Учебное заведение"
+              autocomplete="organization"
+            />
+          </label>
+        </div>
+
+        <div
+          class="grid min-w-0 gap-3 text-sm leading-[140%] text-white/80 lg:text-base"
+        >
+          <label class="registration-consent">
+            <input
+              class="registration-checkbox"
+              type="checkbox"
+              name="personalConsent"
+              required
+              aria-describedby="registration-personal-consent-error"
+            />
+            <span class="min-w-0" data-typograf="off">
+              Даю согласие на обработку персональных данных и подтверждаю, что
+              ознакомлен(а)&nbsp;с&nbsp;
+              <a
+                class="underline underline-offset-2 hover:text-green"
+                href="/docs/privacy-policy.pdf"
+                target="_blank"
+                rel="noreferrer">Политикой обработки персональных данных</a
+              >.
+            </span>
+            <span
+              class="registration-error registration-consent-error"
+              id="registration-personal-consent-error"
+              data-error-for="personalConsent"></span>
+          </label>
+          <label class="registration-consent">
+            <input
+              class="registration-checkbox"
+              type="checkbox"
+              name="marketingConsent"
+              required
+              aria-describedby="registration-marketing-consent-error"
+            />
+            <span class="min-w-0"
+              >Даю согласие на получение информационных и рекламных сообщений на
+              указанный адрес электронной почты.</span
+            >
+            <span
+              class="registration-error registration-consent-error"
+              id="registration-marketing-consent-error"
+              data-error-for="marketingConsent"></span>
+          </label>
+        </div>
+
+        <button
+          class="min-h-14 w-full rounded-tr-2xl rounded-bl-2xl bg-green px-5 text-lg font-medium text-black transition-colors enabled:hover:bg-green-hover disabled:cursor-not-allowed disabled:opacity-60"
+          type="submit"
+          data-registration-submit
+          disabled
+        >
+          Зарегистрироваться
+        </button>
+      </form>
+      <p
+        class="text-center text-sm text-white/70 empty:hidden"
+        role="status"
+        aria-live="polite"
+        data-registration-status
+      >
+      </p>
+    </div>
+  </Section>
+  <Section class="relative isolate overflow-hidden py-10 lg:py-0">
+    <div
+      class="pointer-events-none absolute top-0 -left-94 -z-10 h-213 w-[132rem] rounded-[50%] bg-[radial-gradient(ellipse_at_center,var(--color-blue)_0%,transparent_70%)] blur-[100px] md:left-1"
+    >
+    </div>
+    <div
+      class="relative isolate mx-2 grid grid-cols-1 gap-10 bg-white/20 p-4 lg:-mx-7 lg:-my-2"
+    >
+      <div class="grid min-w-0 grid-cols-1 gap-6">
+        <h2
+          class="max-w-225 font-hooskai text-[2rem] leading-[100%] tracking-[-5%] sm:text-[2.5rem] sm:leading-[115%]"
+          data-typograf="off"
+        >
+          Хотите участвовать<br />в киберуче&shy;ниях или DevSecOps Challenge?
+        </h2>
+        <p class="text-lg leading-[140%] sm:text-2xl">
+          Заявки на соревнования принимаются отдельно
+        </p>
+      </div>
+      <a
+        href="/contest"
+        class="inline-flex h-14 w-full items-center justify-center rounded-tr-2xl rounded-bl-2xl bg-green px-5 text-center text-lg font-medium text-black transition-colors hover:bg-green-hover sm:w-102"
+      >
+        Перейти к регистрации
+      </a>
+    </div>
+  </Section>
+</>
+
+<style>
+  .registration-field {
+    min-width: 0;
+    height: 5rem;
+    border: 1px solid rgb(255 255 255 / 40%);
+    background: transparent;
+    padding-inline: 1.5rem;
+    color: white;
+    font: inherit;
+    font-size: 1.125rem;
+    outline: none;
+  }
+
+  @media (min-width: 64rem) {
+    .registration-field {
+      font-size: 1.5rem;
+    }
+  }
+
+  .registration-field::placeholder {
+    color: rgb(255 255 255 / 70%);
+  }
+
+  .registration-field:focus {
+    border-color: var(--color-green);
+  }
+
+  .registration-label {
+    display: grid;
+    min-width: 0;
+    gap: 0.5rem;
+  }
+
+  .registration-error {
+    display: none;
+    color: #ff5b68;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .registration-error:not(:empty) {
+    display: block;
+  }
+
+  .registration-field.is-invalid {
+    border-color: #ff5b68;
+  }
+
+  .registration-consent {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    align-items: start;
+    gap: 0.75rem;
+    cursor: pointer;
+  }
+
+  .registration-checkbox {
+    appearance: none;
+    display: grid;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    place-items: center;
+    border: 0;
+    border-radius: 0.5rem;
+    background: #eef0ff;
+    cursor: pointer;
+  }
+
+  .registration-checkbox:checked {
+    background: var(--color-green);
+  }
+
+  .registration-checkbox:checked::after {
+    width: 0.5625rem;
+    height: 0.875rem;
+    transform: translateY(-0.0625rem) rotate(45deg);
+    border-right: 0.15rem solid white;
+    border-bottom: 0.15rem solid white;
+    content: "";
+  }
+
+  .registration-checkbox:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+  }
+
+  .registration-checkbox.is-invalid {
+    outline: 2px solid #ff5b68;
+    outline-offset: 2px;
+  }
+
+  .registration-consent-error {
+    grid-column: 2;
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>(
+    "[data-registration-form]",
+  );
+  const submit = form?.querySelector<HTMLButtonElement>(
+    "[data-registration-submit]",
+  );
+  const status = form?.parentElement?.querySelector<HTMLElement>(
+    "[data-registration-status]",
+  );
+  const lastNameInput = form?.elements.namedItem(
+    "lastName",
+  ) as HTMLInputElement | null;
+  const firstNameInput = form?.elements.namedItem(
+    "firstName",
+  ) as HTMLInputElement | null;
+  const middleNameInput = form?.elements.namedItem(
+    "middleName",
+  ) as HTMLInputElement | null;
+  const emailInput = form?.elements.namedItem(
+    "email",
+  ) as HTMLInputElement | null;
+  const phoneInput = form?.elements.namedItem(
+    "phone",
+  ) as HTMLInputElement | null;
+  const personalConsent = form?.elements.namedItem(
+    "personalConsent",
+  ) as HTMLInputElement | null;
+  const marketingConsent = form?.elements.namedItem(
+    "marketingConsent",
+  ) as HTMLInputElement | null;
+  const touched = new Set<string>();
+  const registrationHeading = document.querySelector<HTMLElement>(
+    "[data-registration-heading]",
+  );
+  const registrationIntro = document.querySelector<HTMLElement>(
+    "[data-registration-intro]",
+  );
+
+  const getPhoneDigits = () => {
+    const digits = phoneInput?.value.replace(/\D/g, "") ?? "";
+    return digits.replace(/^[78]/, "").slice(0, 10);
+  };
+
+  const formatPhone = (value: string) => {
+    let digits = value.replace(/\D/g, "");
+    if (digits.startsWith("7") || digits.startsWith("8"))
+      digits = digits.slice(1);
+    digits = digits.slice(0, 10);
+    let formatted = "+7";
+    if (digits.length) formatted += ` (${digits.slice(0, 3)}`;
+    if (digits.length >= 3) formatted += ")";
+    if (digits.length > 3) formatted += ` ${digits.slice(3, 6)}`;
+    if (digits.length > 6) formatted += `-${digits.slice(6, 8)}`;
+    if (digits.length > 8) formatted += `-${digits.slice(8, 10)}`;
+    return formatted;
+  };
+
+  const setError = (name: string, message: string) => {
+    const input = form?.elements.namedItem(name) as HTMLInputElement | null;
+    const error = form?.querySelector<HTMLElement>(
+      `[data-error-for="${name}"]`,
+    );
+    const visibleMessage = touched.has(name) ? message : "";
+    if (error) error.textContent = visibleMessage;
+    input?.classList.toggle("is-invalid", Boolean(visibleMessage));
+    input?.setAttribute("aria-invalid", String(Boolean(visibleMessage)));
+  };
+
+  const updateFormState = () => {
+    if (
+      !form ||
+      !submit ||
+      !lastNameInput ||
+      !firstNameInput ||
+      !middleNameInput ||
+      !emailInput ||
+      !phoneInput ||
+      !personalConsent ||
+      !marketingConsent
+    )
+      return;
+
+    const email = emailInput.value.trim();
+    const phoneDigits = getPhoneDigits();
+    const emailValid =
+      email.length <= 254 && /^[^\s@]+@(?:[^\s@.]+\.)+[^\s@.]{2,}$/.test(email);
+    const phoneValid = !phoneDigits || phoneDigits.length === 10;
+
+    setError("lastName", lastNameInput.value.trim() ? "" : "Укажите фамилию");
+    setError("firstName", firstNameInput.value.trim() ? "" : "Укажите имя");
+    setError(
+      "email",
+      !email ? "Укажите почту" : !emailValid ? "Введите корректную почту" : "",
+    );
+    setError(
+      "phone",
+      phoneDigits && !phoneValid ? "Введите телефон полностью" : "",
+    );
+    setError(
+      "personalConsent",
+      personalConsent.checked ? "" : "Необходимо ваше согласие",
+    );
+    setError(
+      "marketingConsent",
+      marketingConsent.checked ? "" : "Необходимо ваше согласие",
+    );
+
+    submit.disabled = !(
+      lastNameInput.value.trim() &&
+      firstNameInput.value.trim() &&
+      emailValid &&
+      phoneValid &&
+      personalConsent.checked &&
+      marketingConsent.checked
+    );
+  };
+
+  phoneInput?.addEventListener("focus", () => {
+    if (!phoneInput.value) {
+      phoneInput.value = "+7";
+      phoneInput.setSelectionRange(2, 2);
+    }
+  });
+  phoneInput?.addEventListener("blur", () => {
+    if (!getPhoneDigits()) phoneInput.value = "";
+  });
+  phoneInput?.addEventListener("input", () => {
+    const beforeCursor = phoneInput.value
+      .slice(0, phoneInput.selectionStart ?? 0)
+      .replace(/\D/g, "")
+      .replace(/^[78]/, "").length;
+    phoneInput.value = formatPhone(phoneInput.value);
+    let cursorPosition = 2;
+    let digitsAtCursor = 0;
+    for (let index = 2; index < phoneInput.value.length; index += 1) {
+      if (/\d/.test(phoneInput.value[index])) digitsAtCursor += 1;
+      if (digitsAtCursor >= beforeCursor) {
+        cursorPosition = index + 1;
+        break;
+      }
+      cursorPosition = index + 1;
+    }
+    phoneInput.setSelectionRange(cursorPosition, cursorPosition);
+  });
+
+  form?.addEventListener("input", updateFormState);
+  form?.addEventListener("change", updateFormState);
+  form?.addEventListener("focusout", (event) => {
+    const input = event.target;
+    if (input instanceof HTMLInputElement && input.name) {
+      touched.add(input.name);
+      updateFormState();
+    }
+  });
+  updateFormState();
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!submit || submit.disabled || !status) return;
+
+    const data = new FormData(form);
+    const email = emailInput?.value.trim() ?? "";
+    const phoneDigits = getPhoneDigits();
+    submit.disabled = true;
+
+    try {
+      const response = await fetch("/api/registration", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          lastName: lastNameInput?.value.trim(),
+          firstName: firstNameInput?.value.trim(),
+          middleName: middleNameInput?.value.trim(),
+          email,
+          phone: phoneDigits ? `+7${phoneDigits}` : "",
+          city: data.get("city"),
+          education: data.get("education"),
+          personalConsent: personalConsent?.checked ? "on" : "",
+          marketingConsent: marketingConsent?.checked ? "on" : "",
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok)
+        throw new Error(result.message || "Не удалось отправить заявку");
+
+      let marketingFailed = false;
+      if (data.has("marketingConsent") && email) {
+        try {
+          const subscription = await fetch("/api/notisend", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email }),
+          });
+          marketingFailed = !subscription.ok;
+        } catch {
+          marketingFailed = true;
+        }
+      }
+
+      form.reset();
+      touched.clear();
+      form.hidden = true;
+      status.textContent = marketingFailed
+        ? "Заявка принята, но не удалось подписать вас на рассылку."
+        : "";
+      if (registrationHeading) registrationHeading.textContent = "Успех!";
+      if (registrationIntro) {
+        registrationIntro.textContent =
+          "Ждем вас на фестивале, ближе к дате проведения отправим вам письмо-напоминание с программой фестиваля.";
+      }
+    } catch (error) {
+      status.textContent =
+        error instanceof Error
+          ? error.message
+          : "Не удалось отправить заявку. Попробуйте ещё раз.";
+    } finally {
+      updateFormState();
+    }
+  });
+</script>

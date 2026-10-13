@@ -1,0 +1,154 @@
+---
+import Aims from "@assets/icons/3-aims.svg";
+import { HowItWasPhotos, HowItWasResources } from "@entities/HowItWas";
+import Section from "@components/blocks/Section.astro";
+import ButtonOutline from "@components/ui/buttons/ButtonOutline.astro";
+import { Image } from "astro:assets";
+---
+
+<Section
+  id="how-it-was"
+  class="relative isolate overflow-hidden bg-black py-10 text-white lg:py-20"
+  containerClass="xl:max-w-360 xl:!p-10"
+>
+  <div
+    class="how-it-was-glow pointer-events-none absolute z-0"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="relative z-10 grid gap-8 xl:gap-20">
+    <header class="relative xl:min-h-60">
+      <div class="grid gap-6 xl:max-w-225.5 xl:gap-6">
+        <h2
+          class="font-hooskai text-[clamp(2rem,4.7vw,4rem)] leading-none uppercase"
+        >
+          Как это было
+        </h2>
+        <div
+          class="grid max-w-2xl gap-4 text-base leading-[1.4] sm:text-xl xl:text-2xl"
+        >
+          <p>
+            В 2025 году организаторы получили 120 заявок из 20 городов.
+            Соревнования объединили 550 участников.
+          </p>
+          <p>
+            Посмотрите, как проходили Киберучения, познакомьтесь с победителями
+            и результатами команд.
+          </p>
+        </div>
+      </div>
+      <Image
+        src={Aims}
+        alt="Прицел"
+        class="how-it-was-aims absolute top-0 right-0 hidden h-auto w-67.5 xl:block"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+    </header>
+
+    <section
+      class="splide min-w-0"
+      aria-label="Фотографии Киберучений 2025"
+      data-how-it-was
+    >
+      <div class="splide__track overflow-hidden">
+        <ul class="splide__list flex flex-nowrap items-center">
+          {
+            HowItWasPhotos.map((photo, index) => (
+              <li class="splide__slide group flex shrink-0 justify-center">
+                <Image
+                  src={photo}
+                  alt={`Участники Киберучений 2025, фотография ${index + 1}`}
+                  class="aspect-video w-[57vw] max-w-none shrink-0 object-cover group-[.is-active]:z-10 group-[.is-active]:w-[85vw] lg:w-80 lg:group-[.is-active]:w-120 xl:w-110.5 xl:group-[.is-active]:w-167.5"
+                  loading="eager"
+                  decoding="async"
+                  draggable="false"
+                />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <p class="text-lg leading-[1.4] sm:hidden">
+      Теперь познакомиться с кибербезопасностью смогут и те, кто уже работает в
+      отрасли, и те, кто только начинает ею интересоваться.
+    </p>
+
+    {
+      /*
+    <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4 xl:gap-4">
+      {
+        HowItWasResources.map((title) => (
+          <li>
+            <article class="how-it-was-resource grid min-h-36 grid-rows-[1fr_auto] gap-6 bg-white/20 p-4 xl:h-82 xl:min-h-0">
+              <h3 class="text-lg leading-[1.4] xl:text-2xl">{title}</h3>
+              <ButtonOutline
+                name="Смотреть"
+                disabled
+                title="Ссылка пока не добавлена"
+                compact
+                class="how-it-was-button w-full opacity-100"
+                labelClass="w-full justify-center text-sm xl:text-lg"
+              />
+            </article>
+          </li>
+        ))
+      }
+    </ul>*/
+    }
+  </div>
+</Section>
+
+<style>
+  .how-it-was-glow {
+    top: 35%;
+    left: -20%;
+    width: 140%;
+    height: 48rem;
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse at center,
+      #135ddc 0%,
+      rgb(19 93 220 / 0.7) 38%,
+      rgb(19 93 220 / 0) 72%
+    );
+    filter: blur(5rem);
+  }
+
+  .how-it-was-aims {
+    transform: scaleX(-1);
+  }
+
+  @media (max-width: 39.999rem) {
+    .how-it-was-glow {
+      top: 45%;
+      left: -60%;
+      width: 220%;
+      height: 44rem;
+    }
+  }
+</style>
+
+<script>
+  import Splide from "@splidejs/splide";
+
+  document
+    .querySelectorAll<HTMLElement>("[data-how-it-was]")
+    .forEach((element) => {
+      new Splide(element, {
+        type: "loop",
+        speed: 150,
+        start: 1,
+        focus: "center",
+        fixedWidth: "35.75rem",
+        breakpoints: { 1023: { fixedWidth: "70vw" } },
+        gap: 0,
+        pagination: false,
+        arrows: false,
+        live: false,
+      }).mount();
+    });
+</script>

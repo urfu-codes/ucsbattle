@@ -1,6 +1,7 @@
 ---
-import "@/styles/global.css";
-import Typograf from "@/utils/Typograf.astro";
+import Header from "@components/Header.astro";
+import "@styles/global.css";
+import Typograf from "@utils/Typograf.astro";
 import { Font } from "astro:assets";
 
 type SEO = {
@@ -15,7 +16,7 @@ type SEO = {
 };
 
 const defaultSEO: SEO = {
-  title: "Киберучения",
+  title: "Киберучения УрФУ 2026",
   description:
     "Познакомьтесь с людьми, которые защищают цифровой мир, попробуйте себя в роли хакера и расследователя инцидентов и узнайте, какие навыки пригодятся вам — в профессии и повседневной жизни.",
   keywords:
@@ -60,7 +61,9 @@ const meta = { ...defaultSEO, ...SEO };
     <Font cssVariable="--font-hooskai" />
   </head>
   <body>
+    <slot name="header"><Header /></slot>
     <slot />
+
     <Typograf />
   </body>
 </html>

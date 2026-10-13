@@ -1,0 +1,21 @@
+<svg width="1440" height="289" viewBox="0 0 1440 289" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_297_2296)">
+<g filter="url(#filter0_f_297_2296)">
+<path d="M720 555C322.355 555 1.03918e-05 436.132 2.32107e-05 289.5C3.60297e-05 142.869 322.355 24.0001 720 24.0002C1117.65 24.0002 1440 142.869 1440 289.5C1440 436.132 1117.65 555 720 555ZM720 531C1117.65 531 1440 422.877 1440 289.5C1440 156.123 1117.65 48.0002 720 48.0002C322.355 48.0001 3.48709e-05 156.123 2.32107e-05 289.5C1.15506e-05 422.877 322.355 531 720 531Z" fill="url(#paint0_linear_297_2296)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_297_2296" x="-30" y="-5.99976" width="1500" height="591" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="15" result="effect1_foregroundBlur_297_2296"/>
+</filter>
+<linearGradient id="paint0_linear_297_2296" x1="1440" y1="289" x2="1.2993e-05" y2="5.50009" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E52142"/>
+<stop offset="1" stop-color="#135DDC"/>
+</linearGradient>
+<clipPath id="clip0_297_2296">
+<rect width="1440" height="289" fill="white" transform="translate(1440 289) rotate(-180)"/>
+</clipPath>
+</defs>
+</svg>

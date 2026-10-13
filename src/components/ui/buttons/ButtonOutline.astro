@@ -1,21 +1,73 @@
 ---
 interface Props {
   name: string;
-  href: string;
+  href?: string;
   download?: boolean;
+  compact?: boolean;
+  disabled?: boolean;
+  title?: string;
+  labelClass?: string;
+  class?: string;
 }
-const { name, href, download } = Astro.props;
+const {
+  name,
+  href,
+  download,
+  compact = false,
+  disabled = false,
+  title,
+  labelClass,
+  class: className,
+} = Astro.props;
 ---
 
-<a
-  href={href}
-  class="grid h-fit w-fit rounded-tr-2xl rounded-bl-2xl border-2 border-white px-5 py-4 transition-colors ease-in select-none hover:cursor-pointer hover:border-green hover:bg-white/10 hover:backdrop-blur-xs hover:transition-colors hover:ease-in"
-  {...download ? { download } : {}}
->
-  <button
-    class="grid grid-flow-col items-center gap-2.5 font-medium text-white select-none hover:cursor-pointer"
-  >
-    <slot name="icon" />
-    {name}
-  </button>
-</a>
+{
+  href && !disabled ? (
+    <a
+      href={href}
+      class:list={[
+        "grid h-fit w-fit border-white transition-colors ease-in select-none hover:cursor-pointer hover:border-green hover:bg-white/10 hover:backdrop-blur-xs hover:transition-colors hover:ease-in",
+        compact
+          ? "rounded-tr-xl rounded-bl-xl border px-3 py-2"
+          : "rounded-tr-2xl rounded-bl-2xl border-2 px-5 py-4",
+        className,
+      ]}
+      {...(download ? { download } : {})}
+    >
+      <span
+        class:list={[
+          "grid grid-flow-col items-center gap-2.5 font-medium text-white select-none",
+          compact && "text-xs",
+          labelClass,
+        ]}
+      >
+        <slot name="icon" />
+        {name}
+      </span>
+    </a>
+  ) : (
+    <button
+      type="button"
+      disabled
+      title={title}
+      class:list={[
+        "grid h-fit w-fit cursor-not-allowed border-white opacity-60",
+        compact
+          ? "rounded-tr-xl rounded-bl-xl border px-3 py-2"
+          : "rounded-tr-2xl rounded-bl-2xl border-2 px-5 py-4",
+        className,
+      ]}
+    >
+      <span
+        class:list={[
+          "grid grid-flow-col items-center gap-2.5 font-medium text-white select-none",
+          compact && "text-xs",
+          labelClass,
+        ]}
+      >
+        <slot name="icon" />
+        {name}
+      </span>
+    </button>
+  )
+}

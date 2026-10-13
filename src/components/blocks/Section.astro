@@ -1,19 +1,25 @@
 ---
+import Container from "@components/container/Container.astro";
 import type { HTMLAttributes } from "astro/types";
-import Container from "@/components/container/Container.astro";
 
 interface Props extends HTMLAttributes<"section"> {
   fullHeight?: boolean;
+  containerClass?: string;
 }
 
-const { class: className, fullHeight = false, ...attrs } = Astro.props;
+const {
+  class: className,
+  fullHeight = false,
+  containerClass,
+  ...attrs
+} = Astro.props;
 ---
 
 <section
   {...attrs}
   class:list={["flex w-full flex-col", fullHeight && "min-h-dvh", className]}
 >
-  <Container class:list={[fullHeight && "grid flex-1"]}>
+  <Container class:list={[fullHeight && "grid flex-1", containerClass]}>
     <slot />
   </Container>
 </section>

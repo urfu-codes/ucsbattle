@@ -1,16 +1,18 @@
 ---
-import Layout from "@/layouts/Layout.astro";
-import HeroBG from "@/assets/images/mainpage-hero-background.webp";
-import ButtonFilledDownload from "@/components/buttons/ButtonFilledDownload.astro";
-import ButtonOutlineDownload from "@/components/buttons/ButtonOutlineDownload.astro";
-import ButtonFilled from "@/components/ui/buttons/ButtonFilled.astro";
-import WhoAreWeExpectingSlider from "@/components/blocks/WhoAreWeExpectingSlider.astro";
-import HeroPills from "@/components/blocks/HeroPills.astro";
-import Section from "@/components/blocks/Section.astro";
+import AboutFest from "@assets/images/about-fest.png";
+import ContestTrack from "@components/blocks/ContestTrack.astro";
+import Faq from "@components/blocks/Faq.astro";
+import Footer from "@components/blocks/Footer.astro";
+import GetOutOfScreen from "@components/blocks/GetOutOfScreen.astro";
+import HeroPills from "@components/blocks/HeroPills.astro";
+import PreviousYear from "@components/blocks/PreviousYear.astro";
+import Registration from "@components/blocks/Registration.astro";
+import Section from "@components/blocks/Section.astro";
+import WhoAreWeExpectingSlider from "@components/blocks/WhoAreWeExpectingSlider.astro";
+import ButtonFilled from "@components/ui/buttons/ButtonFilled.astro";
+import { EventFormats } from "@entities/WhatWillHappen";
+import Layout from "@layouts/Layout.astro";
 import { Image } from "astro:assets";
-import AboutFest from "@/assets/images/about-fest.svg";
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
 <Layout>
@@ -33,10 +35,11 @@ import AboutFest from "@/assets/images/about-fest.svg";
           Знать угрозы. Уметь защищаться. Жить в безопасном цифровом мире
         </h4>
       </div>
-      <ButtonFilled name="Зарегистрироваться" href="/competitions" />
+      <ButtonFilled name="Зарегистрироваться" href="#registration" />
     </div>
   </Section>
   <Section
+    id="about"
     class="relative isolate overflow-hidden py-10 after:pointer-events-none after:absolute after:-bottom-1/2 after:left-1/2 after:-z-10 after:h-242 after:w-145 after:-translate-x-1/2 after:bg-radial after:from-blue after:to-blue/0 after:blur-2xl after:content-[''] sm:after:top-1/2 sm:after:-right-1/2 sm:after:bottom-auto sm:after:left-auto sm:after:h-175 sm:after:w-200 sm:after:translate-x-0 sm:after:-translate-y-1/2 lg:after:h-220 lg:after:w-[1620px] lg:after:blur-[100px]"
   >
     <div>
@@ -51,7 +54,7 @@ import AboutFest from "@/assets/images/about-fest.svg";
             <h4 class="text-2xl leading-[140%] sm:text-xl 2xl:text-[2rem]">
               Познакомьтесь с людьми, которые защищают цифровой мир, попробуйте
               себя в роли хакера и расследователя инцидентов и узнайте, какие
-              навыки пригодятся вам — в профессии и повседневной жизни.
+              навыки пригодятся вам — в профессии и повседневной жизни
             </h4>
           </div>
           <div class="mt-0 grid gap-2 lg:mt-5 lg:gap-4">
@@ -66,7 +69,7 @@ import AboutFest from "@/assets/images/about-fest.svg";
               проверить свою команду в соревновании.
             </p>
           </div>
-          <ButtonFilled name="Принять участие" href="/competitions" />
+          <ButtonFilled name="Принять участие" href="#registration" />
         </div>
         <Image
           src={AboutFest}
@@ -94,8 +97,55 @@ import AboutFest from "@/assets/images/about-fest.svg";
 
       <h4 class="text-2xl leading-[140%] md:text-center md:text-[2rem]">
         Приходите со своим интересом — к технологиям, будущей профессии или
-        безопасности близких.
+        безопасности близких
       </h4>
     </div>
   </Section>
+
+  <Section id="what-will-be" class="py-12 lg:py-20">
+    <div class="grid gap-20">
+      <div class="grid gap-10">
+        <h2
+          class="font-hooskai text-[clamp(1.75rem,1rem+3.3vw,4rem)] leading-[100%] tracking-[-5%] text-wrap uppercase"
+        >
+          Что будет
+        </h2>
+
+        <ul class="grid gap-4 md:grid-cols-3">
+          {
+            EventFormats.map(({ image, title, alt }) => (
+              <li>
+                <figure class="relative aspect-square overflow-hidden">
+                  <Image
+                    src={image}
+                    alt={alt}
+                    class="size-full object-cover"
+                    decoding="async"
+                    loading="lazy"
+                    draggable="false"
+                  />
+                  <div class="absolute inset-0 bg-linear-to-b from-black/80 to-black/0" />
+                  <figcaption class="absolute inset-x-4 top-4 text-3xl leading-tight md:text-lg lg:text-3xl">
+                    {title}
+                  </figcaption>
+                </figure>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <GetOutOfScreen />
+      <ButtonFilled
+        name="Принять участие"
+        href="/contest"
+        labelClass="text-lg leading-6"
+      />
+    </div>
+  </Section>
+  <ContestTrack />
+  <PreviousYear />
+  {/* <Speakers /> */}
+  <Registration />
+  <Faq />
+  <Footer />
 </Layout>

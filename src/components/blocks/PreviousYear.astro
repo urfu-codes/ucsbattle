@@ -1,0 +1,111 @@
+---
+import Aims from "@assets/icons/2-aims.svg";
+import Section from "@components/blocks/Section.astro";
+import { Organizers, PreviousYearPhotos } from "@/entities/Organizers";
+import { Image } from "astro:assets";
+---
+
+<Section
+  class="relative isolate overflow-hidden py-10 after:pointer-events-none after:absolute after:top-1/3 after:-left-1/2 after:-z-10 after:h-160 after:w-160 after:rounded-full after:bg-radial after:from-red-600/60 after:to-transparent after:blur-2xl after:content-[''] lg:py-20"
+>
+  <div class="grid gap-8 lg:gap-12">
+    <div class="relative grid gap-4">
+      <Image
+        src={Aims}
+        alt=""
+        class="absolute top-0 right-0 hidden h-auto w-60 lg:block"
+        decoding="async"
+        loading="lazy"
+        draggable="false"
+      />
+      <h2
+        class="max-w-[75%] font-hooskai text-[clamp(1.75rem,1rem+3.3vw,4rem)] leading-[100%] tracking-[-5%] text-wrap uppercase"
+      >
+        Как это было в прошлом году
+      </h2>
+      <p class="max-w-xl text-xl leading-[140%]">
+        Фестиваль продолжает историю «Киберучений УрФУ». К командным
+        соревнованиям добавляются встречи с экспертами, практические воркшопы и
+        интерактивная программа для широкой аудитории
+      </p>
+    </div>
+
+    <section
+      class="splide -mx-6 min-w-0 sm:-mx-8 lg:-mx-10 xl:-mx-12"
+      aria-label="Фото прошлого года"
+      data-previous-year
+    >
+      <div class="splide__track overflow-hidden">
+        <ul class="splide__list flex flex-nowrap items-center">
+          {
+            PreviousYearPhotos.map((photo) => (
+              <li class="splide__slide group flex shrink-0 justify-center">
+                <Image
+                  src={photo}
+                  alt=""
+                  class="aspect-3/2 w-[50vw] shrink-0 object-cover group-[.is-active]:w-[85vw] lg:w-[20rem] lg:group-[.is-active]:w-120"
+                  decoding="async"
+                  loading="eager"
+                  draggable="false"
+                />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <h4 class="text-2xl leading-[140%] lg:mx-auto lg:w-3/5 lg:text-center">
+      Теперь познакомиться с кибербезопасностью смогут и те, кто уже работает в
+      отрасли, и те, кто только начинает ею интересоваться.
+    </h4>
+
+    <ul class="grid grid-cols-2 gap-4 lg:grid-cols-6">
+      {
+        Organizers.map(({ logo, name, organizer, class: span }) => (
+          <li
+            class:list={[
+              "relative grid h-32 place-items-center bg-white/20 p-6 lg:h-44",
+              organizer && "h-40 lg:h-52",
+              span,
+            ]}
+          >
+            {organizer && (
+              <span class="absolute top-3 left-3 text-sm text-white/50">
+                Организатор
+              </span>
+            )}
+            <Image
+              src={logo}
+              alt={name}
+              class="max-h-12 w-auto max-w-full lg:max-h-16"
+              decoding="async"
+              loading="lazy"
+              draggable="false"
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Section>
+
+<script>
+  import Splide from "@splidejs/splide";
+  document
+    .querySelectorAll<HTMLElement>("[data-previous-year]")
+    .forEach((element) => {
+      new Splide(element, {
+        type: "loop",
+        speed: 150,
+        start: 4,
+        focus: "center",
+        fixedWidth: "26rem",
+        breakpoints: { 1023: { fixedWidth: "70vw" } },
+        gap: 0,
+        pagination: false,
+        arrows: false,
+        live: false,
+      }).mount();
+    });
+</script>

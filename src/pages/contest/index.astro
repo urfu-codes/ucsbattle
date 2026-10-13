@@ -1,0 +1,157 @@
+---
+import Aims from "@assets/icons/3-aims.svg";
+import Arc from "@assets/images/arc.svg";
+import ContestBackground from "@assets/images/contests.webp";
+import ContestHeader from "@components/ContestHeader.astro";
+import ContestRegistration from "@components/blocks/ContestRegistration.astro";
+import CyberExercises from "@components/blocks/CyberExercises.astro";
+import DevSecOpsChallenge from "@components/blocks/DevSecOpsChallenge.astro";
+import ExpertPrizes from "@components/blocks/ExpertPrizes.astro";
+import Faq from "@components/blocks/Faq.astro";
+import Footer from "@components/blocks/Footer.astro";
+import HeroPills from "@components/blocks/HeroPills.astro";
+import HowItWas from "@components/blocks/HowItWas.astro";
+import ParticipationSteps from "@components/blocks/ParticipationSteps.astro";
+import Schedule from "@components/blocks/Schedule.astro";
+import Section from "@components/blocks/Section.astro";
+import ContestTrackCard from "@components/ui/blocks/ContestTrackCard.astro";
+import ButtonFilled from "@components/ui/buttons/ButtonFilled.astro";
+import ButtonOutline from "@components/ui/buttons/ButtonOutline.astro";
+import { ContestChoices } from "@entities/ContestChoices";
+import { ContestFaq } from "@entities/FAQContacts";
+import Layout from "@layouts/Layout.astro";
+import { Image } from "astro:assets";
+
+const SEO = {
+  title: "Соревнования — Киберучения УрФУ 2026",
+  description:
+    "Киберучения и DevSecOps Challenge для студентов, готовых проверить свои навыки на реальных задачах кибербезопасности и безопасной разработки.",
+  keywords:
+    "соревнования, CTF, киберучения, соревновательный трек, DevSecOps Challenge",
+  ogImage: "/contestThumbnail.jpg",
+  ogImageWidth: "1920",
+  ogImageHeight: "1080",
+};
+---
+
+<Layout SEO={SEO}>
+  <ContestHeader slot="header" />
+  <main>
+    <Section fullHeight class="relative isolate overflow-hidden">
+      <Image
+        src={ContestBackground}
+        alt="Абстрактция с очередью из людей"
+        class="absolute inset-0 z-0 size-full object-cover object-[50%_center] lg:object-center"
+        loading="eager"
+        decoding="async"
+        draggable="false"
+      />
+      <div class="relative z-10 flex flex-col justify-end gap-10">
+        <div class="grid gap-6 lg:max-w-240">
+          <HeroPills />
+          <h1
+            class="max-w-240 font-hooskai text-[clamp(2.25rem,1.8rem+2.8vw,3.5rem)] leading-none text-wrap uppercase"
+          >
+            СОРЕВНОВА&shy;ТЕЛЬНЫЙ ТРЕК
+          </h1>
+          <p class="max-w-220 text-2xl leading-[1.4]">
+            Киберучения и DevSecOps Challenge для студентов, готовых проверить
+            свои навыки на реальных задачах кибербезопасности и безопасной
+            разработки
+          </p>
+          <div class="flex flex-col items-start gap-3 sm:flex-row sm:gap-4">
+            <ButtonFilled
+              name="Выбрать соревнование"
+              href="#competitions"
+              labelClass="text-lg leading-6"
+            />
+            <ButtonOutline name="Подать заявку" href="#registration" />
+          </div>
+        </div>
+      </div>
+    </Section>
+    <Section id="competitions" class="bg-white py-10 text-black lg:py-20">
+      <div class="grid gap-8 lg:gap-10">
+        <div class="relative grid gap-4">
+          <Image
+            src={Aims}
+            alt="Прицел"
+            class="absolute top-0 right-0 hidden h-auto w-44 lg:block"
+            decoding="async"
+            loading="lazy"
+            draggable="false"
+          />
+          <h2
+            class="max-w-[75%] font-hooskai text-[clamp(1.75rem,1rem+3.3vw,4rem)] leading-[100%] tracking-[-5%] text-wrap uppercase"
+          >
+            Выберите<br />соревнование
+          </h2>
+          <p class="max-w-lg leading-[140%]">
+            Выберите направление, которое ближе вашим интересам и опыту.
+          </p>
+        </div>
+        <ul class="grid gap-4 md:grid-cols-2">
+          {
+            ContestChoices.map((choice) => (
+              <li>
+                <ContestTrackCard {...choice} />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </Section>
+    <Image
+      src={Arc}
+      alt="Неоновая дуга"
+      class="arc-image mx-auto mt-20 mb-23.25 block h-auto w-full max-w-360 lg:mt-40 lg:mb-0"
+      decoding="async"
+      loading="lazy"
+      draggable="false"
+    />
+    <CyberExercises />
+
+    <Schedule />
+    <DevSecOpsChallenge />
+    <Image
+      src={Arc}
+      alt="Неоновая дуга"
+      class="arc-image devsecops-arc mx-auto block h-auto w-full max-w-360 md:-mt-8"
+      decoding="async"
+      loading="lazy"
+      draggable="false"
+    />
+    <ParticipationSteps />
+    <ExpertPrizes />
+
+    <ContestRegistration />
+    <HowItWas />
+    <Faq items={ContestFaq} />
+  </main>
+  <Footer showDocuments />
+</Layout>
+
+<style>
+  .devsecops-arc {
+    transform: scaleY(-1);
+  }
+
+  @media (min-width: 40rem) {
+    .arc-image {
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000 12%,
+        #000 88%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000 12%,
+        #000 88%,
+        transparent 100%
+      );
+    }
+  }
+</style>

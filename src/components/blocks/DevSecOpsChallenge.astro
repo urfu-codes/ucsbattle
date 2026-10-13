@@ -1,0 +1,163 @@
+---
+import Aims from "@assets/icons/2-aims.svg";
+import Section from "@components/blocks/Section.astro";
+import ButtonOutlineDownload from "@components/buttons/ButtonOutlineDownload.astro";
+import ButtonFilled from "@components/ui/buttons/ButtonFilled.astro";
+import { DevSecOpsFacts } from "@entities/DevSecOpsChallenge";
+import { Image } from "astro:assets";
+---
+
+<Section
+  id="devsecops-challenge"
+  class="relative isolate overflow-hidden bg-black py-10 text-white sm:pt-18 sm:pb-0"
+  containerClass="sm:!p-5 xl:max-w-360 xl:!p-10"
+>
+  <div class="relative z-10">
+    <div class="devsecops-intro">
+      <div class="devsecops-heading">
+        <h2
+          class="font-hooskai text-[clamp(1.75rem,0.9rem+2.4vw,4rem)] leading-[1.05] uppercase"
+        >
+          DEVSECOPS<br />CHALLENGE
+        </h2>
+        <p class="max-w-168.25 text-lg leading-[1.2] xl:text-[2.5rem]">
+          Безопасность начинается до того, как продукт выходит к пользователю
+        </p>
+      </div>
+      <p class="devsecops-context">
+        Всероссийское соревнование по безопасной разработке для студентов вузов
+        и колледжей. Пройдите онлайн-отбор и покажите свои решения в очном
+        финале 26–27 ноября в Екатеринбурге
+      </p>
+      <div class="devsecops-description">
+        <p>
+          На онлайн-отборе команды исследуют тестовое приложение: находят
+          уязвимости, подтверждают их и предлагают способы устранения
+        </p>
+        <p>
+          В финале участникам предстоит укрепить GitLab и Nexus, встроить
+          инструменты безопасности в CI/CD, продумать процессы безопасной
+          разработки и защитить свои решения перед жюри
+        </p>
+      </div>
+      <Image
+        src={Aims}
+        alt=""
+        class="devsecops-aim"
+        decoding="async"
+        loading="lazy"
+        draggable="false"
+      />
+    </div>
+
+    <dl class="devsecops-facts mt-10 grid gap-2 xl:mt-16 xl:gap-4">
+      {
+        DevSecOpsFacts.map(({ label, value, href }) => (
+          <div class="grid min-h-18 content-between gap-1 bg-neutral-800 p-4 xl:min-h-40 xl:gap-2">
+            <dt class="text-lg leading-6.25 text-white/50">{label}</dt>
+            <dd class="text-lg leading-6.25">
+              {href ? (
+                <a href={href} class="underline underline-offset-2">
+                  {value}
+                </a>
+              ) : (
+                value
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <div class="mt-5 flex flex-wrap items-start gap-2 xl:mt-8 xl:gap-4">
+      <ButtonFilled
+        name="Перейти на сайт соревнований"
+        href="https://devsecops-contest.ru"
+      />
+      <ButtonOutlineDownload
+        name="Скачать положение"
+        disabled
+        title="Файл положения ещё не добавлен"
+      />
+    </div>
+  </div>
+</Section>
+
+<style>
+  .devsecops-intro {
+    display: grid;
+    grid-template-areas:
+      "heading"
+      "context"
+      "description";
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.25rem;
+  }
+
+  .devsecops-heading {
+    grid-area: heading;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .devsecops-context {
+    grid-area: context;
+    color: rgb(255 255 255 / 50%);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .devsecops-description {
+    grid-area: description;
+    display: grid;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .devsecops-aim {
+    display: none;
+  }
+
+  @media (min-width: 40rem) {
+    .devsecops-intro {
+      grid-template-areas:
+        "heading context"
+        "description aim";
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.9fr);
+      column-gap: clamp(2rem, 8vw, 6rem);
+      row-gap: 1.5rem;
+    }
+
+    .devsecops-context {
+      align-self: start;
+      font-size: 0.75rem;
+    }
+
+    .devsecops-description {
+      max-width: 42rem;
+    }
+
+    .devsecops-aim {
+      grid-area: aim;
+      display: block;
+      width: 14rem;
+      justify-self: center;
+      align-self: center;
+    }
+
+    .devsecops-facts {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .devsecops-context {
+      font-size: 1rem;
+    }
+
+    .devsecops-description {
+      font-size: 1rem;
+    }
+  }
+</style>

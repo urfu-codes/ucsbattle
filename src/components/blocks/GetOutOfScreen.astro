@@ -1,0 +1,53 @@
+---
+import { FestivalActivities } from "@entities/WhatWillHappen";
+import GetOutOfScreenBlock from "@components/ui/blocks/GetOutOfScreenBlock.astro";
+---
+
+<div class="grid w-auto gap-8 lg:gap-10">
+  <h2
+    class="font-hooskai text-[clamp(1.75rem,1rem+3.3vw,4rem)] leading-8! tracking-tighter text-wrap uppercase [word-spacing:0.32em] lg:leading-[1.16]!"
+  >
+    Есть ради<br />чего<br class="sm:hidden" /><span> </span><span
+      class="hidden sm:inline"
+    >
+    </span>выбраться<br />из-за экрана
+  </h2>
+
+  <section
+    class="splide overflow-hidden"
+    aria-label="Активности фестиваля"
+    data-festival-activities
+  >
+    <div class="splide__track overflow-hidden">
+      <ul class="splide__list flex flex-nowrap">
+        {
+          FestivalActivities.map(({ title, description }) => (
+            <li class="splide__slide aspect-square shrink-0 lg:aspect-auto lg:min-h-102.25">
+              <GetOutOfScreenBlock title={title} description={description} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</div>
+
+<script>
+  import Splide from "@splidejs/splide";
+  document
+    .querySelectorAll<HTMLElement>("[data-festival-activities]")
+    .forEach((element) => {
+      new Splide(element, {
+        perPage: 3,
+        gap: "1rem",
+        breakpoints: {
+          1023: { perPage: 2 },
+          639: { perPage: 1, gap: "0.75rem" },
+        },
+        perMove: 1,
+        pagination: false,
+        arrows: false,
+        live: false,
+      }).mount();
+    });
+</script>

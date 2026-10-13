@@ -1,0 +1,111 @@
+---
+import Section from "@components/blocks/Section.astro";
+import { ParticipationSteps } from "@entities/ParticipationSteps";
+---
+
+<Section
+  id="participation-steps"
+  fullHeight
+  class="relative isolate overflow-hidden bg-black py-12 text-white md:py-32"
+  containerClass="xl:max-w-360 xl:!px-[2.4375rem] xl:!py-0"
+>
+  <div class="participation-content relative grid w-full place-content-center">
+    <div class="participation-glow" aria-hidden="true"></div>
+    <div class="relative z-10">
+      <div class="mb-6 grid gap-2 sm:mb-8 xl:mb-10 xl:max-w-225.5 xl:gap-6">
+        <h2
+          class="font-hooskai text-[clamp(1.5rem,4.7vw,4rem)] leading-[1.05] uppercase xl:leading-[1.13]"
+        >
+          КАК ПРОХОДИТ<br />УЧАСТИЕ:
+        </h2>
+        <p class="text-[clamp(1.25rem,3.6vw,3rem)] leading-tight text-white/50">
+          от заявки до финала
+        </p>
+      </div>
+
+      <ol class="participation-grid grid gap-2 sm:grid-cols-2 md:grid-cols-3">
+        {
+          ParticipationSteps.map(
+            ({ title, description, href, linkText }, index) => (
+              <li class="participation-card flex min-h-46 flex-col p-3 sm:min-h-0 sm:p-2.5 xl:p-4">
+                <p class="text-xs leading-none text-white/50 xl:text-lg xl:leading-[1.4]">
+                  шаг {index + 1}
+                </p>
+                <div class="mt-auto grid justify-items-start gap-1.5 xl:gap-2">
+                  <h3 class="text-lg leading-tight sm:text-xl xl:text-[2rem] xl:leading-[1.2]">
+                    {title}
+                  </h3>
+                  <p class="text-xs leading-[1.4] text-white/50 sm:text-xs xl:text-xl">
+                    {description}
+                  </p>
+                  {href && linkText && (
+                    <a
+                      href={href}
+                      class="text-xs leading-[1.4] text-green underline underline-offset-2 sm:text-xs xl:text-xl"
+                    >
+                      {linkText}
+                    </a>
+                  )}
+                </div>
+              </li>
+            ),
+          )
+        }
+      </ol>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .participation-content {
+    container-type: inline-size;
+  }
+
+  .participation-grid {
+    gap: 1.174cqw;
+  }
+
+  .participation-card {
+    background-color: rgb(255 255 255 / 20%);
+  }
+
+  .participation-glow {
+    position: absolute;
+    z-index: 0;
+    top: 31.2%;
+    left: -31.4%;
+    width: 162.7%;
+    height: 64.6%;
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse at center,
+      #135ddc 0%,
+      rgb(19 93 220 / 0%) 70%
+    );
+    filter: blur(6.25rem);
+    pointer-events: none;
+  }
+
+  @media (min-width: 40rem) {
+    .participation-grid {
+      grid-template-rows: minmax(22.32cqw, auto) minmax(19.68cqw, auto);
+    }
+  }
+
+  @media (max-width: 39.999rem) {
+    .participation-glow {
+      top: 35%;
+      left: -35%;
+      width: 170%;
+      height: 28%;
+      background: radial-gradient(
+        ellipse at center,
+        #135ddc 0%,
+        rgb(19 93 220 / 65%) 55%,
+        rgb(19 93 220 / 0%) 100%
+      );
+      filter: blur(4rem);
+      opacity: 1;
+    }
+  }
+</style>

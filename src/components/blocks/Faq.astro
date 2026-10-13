@@ -1,0 +1,86 @@
+---
+import { Faq } from "@/entities/FAQContacts";
+import Close from "@assets/icons/faq/Property 1=close.svg";
+import CloseHover from "@assets/icons/faq/Property 1=close_hover.svg";
+import Open from "@assets/icons/faq/Property 1=open.svg";
+import OpenHover from "@assets/icons/faq/Property 1=open_hover.svg";
+import Section from "@components/blocks/Section.astro";
+import { Image } from "astro:assets";
+
+interface Props {
+  items?: typeof Faq;
+}
+
+const { items = Faq } = Astro.props;
+const icon = "size-6 shrink-0 lg:size-14";
+---
+
+<Section id="faq" class="pt-10 lg:pt-20">
+  <div class="grid gap-6 lg:gap-10">
+    <h2
+      class="text-[clamp(1.5rem,1.1rem+1.5vw,2.25rem)] leading-[120%] lg:text-[3.5rem]"
+    >
+      FAQ<br />
+      <span class="text-white/50">Часто задаваемые вопросы</span>
+    </h2>
+
+    <div class="border-t border-white/20">
+      {
+        items.map(({ question, answer }) => (
+          <details class="group faq-item border-b border-white/20">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-base leading-[140%] font-medium select-none lg:py-10 lg:text-[2rem] [&::-webkit-details-marker]:hidden">
+              {question}
+              <span class="shrink-0">
+                <Image
+                  src={Open}
+                  alt=""
+                  class:list={[icon, "faq-open group-open:hidden"]}
+                  loading="eager"
+                  draggable="false"
+                />
+                <Image
+                  src={OpenHover}
+                  alt=""
+                  class:list={[icon, "faq-open-hover hidden"]}
+                  loading="eager"
+                  draggable="false"
+                />
+                <Image
+                  src={Close}
+                  alt=""
+                  class:list={[icon, "faq-close hidden group-open:block"]}
+                  loading="eager"
+                  draggable="false"
+                />
+                <Image
+                  src={CloseHover}
+                  alt=""
+                  class:list={[icon, "faq-close-hover hidden"]}
+                  loading="eager"
+                  draggable="false"
+                />
+              </span>
+            </summary>
+            <p class="max-w-6xl pb-5 text-sm leading-[140%] text-white/50 lg:-mt-4 lg:pb-10 lg:text-xl">
+              {answer}
+            </p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</Section>
+
+<style>
+  @media (hover: hover) and (pointer: fine) {
+    .faq-item:not([open]):hover .faq-open,
+    .faq-item[open]:hover .faq-close {
+      display: none;
+    }
+
+    .faq-item:not([open]):hover .faq-open-hover,
+    .faq-item[open]:hover .faq-close-hover {
+      display: block;
+    }
+  }
+</style>

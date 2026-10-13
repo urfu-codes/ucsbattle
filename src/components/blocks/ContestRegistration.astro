@@ -1,0 +1,1040 @@
+---
+import Section from "@components/blocks/Section.astro";
+import { Plus } from "@lucide/astro";
+---
+
+<Section id="registration" class="py-10 lg:py-16">
+  <div class="grid gap-10 lg:gap-14">
+    <div class="grid gap-6 lg:grid-cols-[1fr_25rem] lg:items-start">
+      <div class="grid gap-5">
+        <h2
+          class="font-hooskai text-[2rem] leading-none uppercase lg:text-[4rem]"
+        >
+          Регистрация
+        </h2>
+        <p class="max-w-180 text-lg leading-[1.4] lg:text-2xl">
+          Выберите соревнование и заполните заявку. После регистрации
+          подтверждение и дальнейшие инструкции придут на указанную электронную
+          почту.
+        </p>
+      </div>
+      <p class="text-2xl leading-tight text-white/50 lg:text-[2.5rem]">
+        Готовы принять вызов?
+      </p>
+    </div>
+
+    <form class="grid gap-10 lg:gap-12" data-contest-form novalidate>
+      <fieldset class="grid gap-4 border-0 p-0">
+        <legend class="mb-6 text-lg lg:text-2xl">Выберите соревнование</legend>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <label class="choice-card">
+            <input type="radio" name="competition" value="cyber" checked />
+            <span>Киберучения</span>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="competition" value="devsecops" />
+            <span>DevSecOps Challenge</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="grid gap-10 lg:gap-12" data-cyber-fields>
+        <fieldset class="grid gap-4 border-0 p-0">
+          <legend class="mb-6 text-lg lg:text-2xl">
+            Выберите команду.
+            <a
+              class="ml-3 text-sky-400 underline underline-offset-4 hover:text-sky-300"
+              href="#cyber-exercises">Какую команду выбрать?</a
+            >
+          </legend>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class="choice-card">
+              <input type="radio" name="team" value="Red Team" required />
+              <span>Red Team</span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="team" value="Blue Team" required />
+              <span>Blue Team</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <label class="registration-label text-lg lg:text-2xl">
+          Введите название команды
+          <input
+            class="registration-field"
+            name="teamName"
+            placeholder="Название команды"
+            maxlength="250"
+            required
+            aria-describedby="team-name-error"
+          />
+          <span
+            class="registration-error"
+            id="team-name-error"
+            data-error-for="teamName"></span>
+        </label>
+
+        <div class="grid gap-4">
+          <div>
+            <h3 class="text-lg lg:text-2xl">
+              Добавьте участников команды (4–5 человек)
+            </h3>
+          </div>
+          <div class="grid gap-3" data-participants></div>
+          <button class="add-participant" type="button" data-add-participant>
+            <Plus size={18} aria-hidden="true" />
+            <span>Добавить участника</span>
+          </button>
+        </div>
+
+        <fieldset
+          class="grid gap-3 border-0 p-0 text-sm leading-[1.4] text-white/80 lg:text-base"
+        >
+          <legend class="sr-only">Согласия</legend>
+          <label class="consent-row">
+            <input
+              class="registration-checkbox"
+              type="checkbox"
+              name="personalConsent"
+              required
+              aria-describedby="personal-consent-error"
+            />
+            <span class="min-w-0" data-typograf="off">
+              Даю согласие на обработку персональных данных и подтверждаю, что
+              ознакомлен(а) с <a
+                class="underline underline-offset-2 hover:text-green"
+                href="/docs/privacy-policy.pdf"
+                target="_blank"
+                rel="noreferrer">Политикой обработки персональных данных</a
+              >.
+            </span>
+            <span
+              class="registration-error registration-consent-error"
+              id="personal-consent-error"
+              data-consent-error="personalConsent"></span>
+          </label>
+          <label class="consent-row">
+            <input
+              class="registration-checkbox"
+              type="checkbox"
+              name="participantConsent"
+              required
+              aria-describedby="participant-consent-error"
+            />
+            <span class="min-w-0">
+              Подтверждаю, что участники команды уведомлены о передаче их
+              персональных данных организатору для регистрации и согласны на
+              такую передачу.
+            </span>
+            <span
+              class="registration-error registration-consent-error"
+              id="participant-consent-error"
+              data-consent-error="participantConsent"></span>
+          </label>
+          <label class="consent-row">
+            <input
+              class="registration-checkbox"
+              type="checkbox"
+              name="marketingConsent"
+              required
+              aria-describedby="marketing-consent-error"
+            />
+            <span class="min-w-0">
+              Даю согласие на получение информационных и рекламных сообщений на
+              электронную почту участников команды.
+            </span>
+            <span
+              class="registration-error registration-consent-error"
+              id="marketing-consent-error"
+              data-consent-error="marketingConsent"></span>
+          </label>
+        </fieldset>
+
+        <p class="registration-error" data-team-error></p>
+        <button class="submit-button" type="submit" data-submit disabled>
+          Подать заявку
+        </button>
+      </div>
+
+      <div class="devsecops-note" data-devsecops-note hidden>
+        <p>
+          Регистрация на DevSecOps Challenge проводится на официальном сайте
+          соревнования.
+        </p>
+        <a href="https://devsecops-contest.ru" target="_blank" rel="noreferrer"
+          >Перейти на devsecops-contest.ru</a
+        >
+      </div>
+    </form>
+    <p class="form-status" role="status" aria-live="polite" data-contest-status>
+    </p>
+  </div>
+</Section>
+
+<template data-participant-template>
+  <fieldset class="participant-card" data-participant-card>
+    <legend class="sr-only" data-participant-legend></legend>
+    <div class="participant-heading">
+      <button
+        class="participant-toggle"
+        type="button"
+        aria-expanded="true"
+        data-toggle-participant></button>
+      <button
+        class="participant-action participant-remove"
+        type="button"
+        data-remove-participant
+        hidden>Удалить</button
+      >
+      <button
+        class="participant-action participant-edit"
+        type="button"
+        data-edit-participant
+        hidden>Редактировать</button
+      >
+    </div>
+    <div class="participant-fields" data-participant-fields>
+      <label class="participant-field">
+        <span class="sr-only">Фамилия</span>
+        <input
+          data-field="lastName"
+          placeholder="Фамилия"
+          autocomplete="family-name"
+          maxlength="250"
+          required
+        />
+        <span class="registration-error" data-error-for="lastName"></span>
+      </label>
+      <label class="participant-field">
+        <span class="sr-only">Имя</span>
+        <input
+          data-field="firstName"
+          placeholder="Имя"
+          autocomplete="given-name"
+          maxlength="250"
+          required
+        />
+        <span class="registration-error" data-error-for="firstName"></span>
+      </label>
+      <label class="participant-field">
+        <span class="sr-only">Отчество</span>
+        <input
+          data-field="middleName"
+          placeholder="Отчество"
+          autocomplete="additional-name"
+          maxlength="250"
+          required
+        />
+        <span class="registration-error" data-error-for="middleName"></span>
+      </label>
+      <label class="participant-field">
+        <span class="sr-only">E-mail</span>
+        <input
+          data-field="email"
+          type="email"
+          placeholder="E-mail"
+          autocomplete="email"
+          maxlength="254"
+          required
+        />
+        <span class="registration-error" data-error-for="email"></span>
+      </label>
+      <label class="participant-field">
+        <span class="sr-only">Телефон</span>
+        <input
+          data-field="phone"
+          type="tel"
+          inputmode="tel"
+          placeholder="Телефон"
+          autocomplete="tel"
+          maxlength="32"
+          required
+        />
+        <span class="registration-error" data-error-for="phone"></span>
+      </label>
+      <label class="participant-field">
+        <span class="sr-only">Telegram</span>
+        <input
+          data-field="telegram"
+          type="text"
+          placeholder="Телеграм"
+          autocomplete="off"
+          maxlength="33"
+          required
+        />
+        <span class="registration-error" data-error-for="telegram"></span>
+      </label>
+      <label class="participant-field">
+        <span class="sr-only">Город</span>
+        <input
+          data-field="city"
+          placeholder="Город"
+          autocomplete="address-level2"
+          maxlength="250"
+          required
+        />
+        <span class="registration-error" data-error-for="city"></span>
+      </label>
+      <label class="participant-field education-field">
+        <span class="sr-only">Учебное заведение</span>
+        <input
+          data-field="education"
+          placeholder="Учебное заведение"
+          autocomplete="organization"
+          maxlength="250"
+          required
+        />
+        <span class="registration-error" data-error-for="education"></span>
+      </label>
+      <button class="save-participant" type="button" data-save-participant>
+        Сохранить участника
+      </button>
+    </div>
+  </fieldset>
+</template>
+
+<style>
+  .choice-card {
+    display: flex;
+    min-height: 4.5rem;
+    align-items: center;
+    gap: 0.875rem;
+    border: 1px solid rgb(255 255 255 / 55%);
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+  }
+
+  .choice-card:has(input:checked) {
+    border-color: var(--color-green);
+  }
+
+  .choice-card input {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    accent-color: var(--color-green);
+  }
+
+  .registration-field,
+  .participant-fields input {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid rgb(255 255 255 / 35%);
+    background: transparent;
+    color: white;
+    outline: none;
+  }
+
+  .registration-field {
+    min-height: 3.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+  }
+
+  .registration-label {
+    display: grid;
+    min-width: 0;
+    gap: 0.75rem;
+  }
+
+  .registration-error {
+    display: none;
+    color: #ff5b68;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .registration-error:not(:empty) {
+    display: block;
+  }
+
+  .registration-field.is-invalid,
+  .participant-fields input.is-invalid {
+    border-color: #ff5b68;
+  }
+
+  .participant-card {
+    min-width: 0;
+    border: 0;
+    background: #1b1b1b;
+    padding: 1rem;
+  }
+
+  .participant-heading {
+    display: flex;
+    min-height: 2.5rem;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .participant-toggle {
+    min-width: 0;
+    flex: 1;
+    text-align: left;
+  }
+
+  .participant-action {
+    flex: none;
+    font-size: 0.875rem;
+  }
+
+  .participant-remove {
+    color: #ff4657;
+  }
+
+  .participant-edit {
+    color: var(--color-green);
+  }
+
+  .participant-fields {
+    display: grid;
+    gap: 0.75rem;
+    padding-top: 1.5rem;
+  }
+
+  .participant-field {
+    display: grid;
+    min-width: 0;
+    gap: 0.5rem;
+  }
+
+  .participant-fields[hidden],
+  [data-cyber-fields][hidden],
+  [data-devsecops-note][hidden] {
+    display: none;
+  }
+
+  .participant-fields input {
+    height: 3.5rem;
+    padding: 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .participant-fields input:focus,
+  .registration-field:focus {
+    border-color: var(--color-green);
+  }
+
+  .participant-fields input::placeholder,
+  .registration-field::placeholder {
+    color: rgb(255 255 255 / 55%);
+  }
+
+  .save-participant,
+  .add-participant {
+    min-height: 2.75rem;
+    border: 1px solid white;
+    border-radius: 0 1rem 0 1rem;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .save-participant {
+    appearance: none;
+    background: transparent;
+    color: white;
+  }
+
+  .add-participant {
+    display: inline-flex;
+    min-height: 2.75rem;
+    width: fit-content;
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline: 1rem;
+    font-size: 0.875rem;
+  }
+
+  .save-participant,
+  .add-participant:not(:disabled),
+  .submit-button:enabled {
+    cursor: pointer;
+  }
+
+  .add-participant:hover {
+    border-color: var(--color-green);
+    background: rgb(255 255 255 / 10%);
+  }
+
+  .add-participant:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  .consent-row {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    align-items: start;
+    gap: 0.75rem;
+    cursor: pointer;
+  }
+
+  .registration-checkbox {
+    appearance: none;
+    display: grid;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    place-items: center;
+    border: 0;
+    border-radius: 0.5rem;
+    background: #eef0ff;
+    cursor: pointer;
+  }
+
+  .registration-checkbox:checked {
+    background: var(--color-green);
+  }
+
+  .registration-checkbox:checked::after {
+    width: 0.5625rem;
+    height: 0.875rem;
+    transform: translateY(-0.0625rem) rotate(45deg);
+    border-right: 0.15rem solid white;
+    border-bottom: 0.15rem solid white;
+    content: "";
+  }
+
+  .registration-checkbox:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+  }
+
+  .registration-checkbox.is-invalid {
+    outline: 2px solid #ff5b68;
+    outline-offset: 2px;
+  }
+
+  .registration-consent-error {
+    grid-column: 2;
+  }
+
+  .submit-button {
+    min-height: 3.5rem;
+    border-radius: 0.75rem 0 0.75rem 0;
+    background: var(--color-green);
+    color: black;
+    font-weight: 500;
+  }
+
+  .submit-button:disabled {
+    cursor: not-allowed;
+    background: #1b1b1b;
+    color: #666;
+  }
+
+  .submit-button:enabled:hover {
+    background: var(--color-green-hover);
+  }
+
+  .devsecops-note {
+    display: grid;
+    gap: 0.75rem;
+    border-left: 2px solid var(--color-green);
+    padding: 0.5rem 1rem;
+    font-size: 1.125rem;
+  }
+
+  .devsecops-note a {
+    color: var(--color-green);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .form-status {
+    color: rgb(255 255 255 / 75%);
+  }
+
+  @media (min-width: 40rem) {
+    .participant-fields {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .participant-field {
+      align-content: start;
+    }
+
+    .save-participant {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-contest-form]");
+  const cards = form?.querySelector<HTMLElement>("[data-participants]");
+  const template = document.querySelector<HTMLTemplateElement>(
+    "[data-participant-template]",
+  );
+  const addButton = form?.querySelector<HTMLButtonElement>(
+    "[data-add-participant]",
+  );
+  const submitButton = form?.querySelector<HTMLButtonElement>("[data-submit]");
+  const status = document.querySelector<HTMLElement>("[data-contest-status]");
+  const cyberFields = form?.querySelector<HTMLElement>("[data-cyber-fields]");
+  const devsecopsNote = form?.querySelector<HTMLElement>(
+    "[data-devsecops-note]",
+  );
+  const emailPattern = /^[^\s@]+@(?:[^\s@.]+\.)+[^\s@.]{2,}$/;
+  const touchedFields = new Set<HTMLInputElement>();
+  const touchedConsents = new Set<HTMLInputElement>();
+  const fieldLabels: Record<string, string> = {
+    teamName: "название команды",
+    lastName: "фамилию",
+    firstName: "имя",
+    middleName: "отчество",
+    email: "электронную почту",
+    phone: "телефон",
+    telegram: "Telegram",
+    city: "город",
+    education: "учебное заведение",
+  };
+  let nextParticipantId = 0;
+  let submitting = false;
+
+  const participantCards = () =>
+    Array.from(
+      cards?.querySelectorAll<HTMLElement>("[data-participant-card]") ?? [],
+    );
+
+  const selectedValue = (name: string) =>
+    form?.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)
+      ?.value ?? "";
+
+  const getParticipant = (card: HTMLElement) =>
+    Object.fromEntries(
+      Array.from(card.querySelectorAll<HTMLInputElement>("[data-field]")).map(
+        (input) => [input.dataset.field ?? "", input.value.trim()],
+      ),
+    ) as Record<string, string>;
+
+  const normalizePhoneDigits = (value: string) => {
+    let digits = value.replace(/\D/g, "");
+    if (value.trimStart().startsWith("+7")) {
+      digits = digits.slice(1);
+      if (digits.length > 10 && digits.startsWith("8"))
+        digits = digits.slice(1);
+    } else if (digits.startsWith("7") || digits.startsWith("8")) {
+      digits = digits.slice(1);
+    }
+    return digits.slice(0, 10);
+  };
+
+  const getPhoneDigits = normalizePhoneDigits;
+
+  const formatPhone = (value: string) => {
+    const digits = normalizePhoneDigits(value);
+    let formatted = "+7";
+    if (digits.length) formatted += ` (${digits.slice(0, 3)}`;
+    if (digits.length >= 3) formatted += ")";
+    if (digits.length > 3) formatted += ` ${digits.slice(3, 6)}`;
+    if (digits.length > 6) formatted += `-${digits.slice(6, 8)}`;
+    if (digits.length > 8) formatted += `-${digits.slice(8, 10)}`;
+    return formatted;
+  };
+
+  const formatTelegram = (value: string) =>
+    `@${value
+      .replace(/^@+/, "")
+      .replace(/[^a-zA-Z0-9_]/g, "")
+      .slice(0, 32)}`;
+
+  const getFieldError = (input: HTMLInputElement) => {
+    const name = input.dataset.field ?? input.name;
+    const value = input.value.trim();
+    if (!value) return `Укажите ${fieldLabels[name] ?? "значение"}`;
+    if (name === "email" && !emailPattern.test(value))
+      return "Введите корректную почту";
+    if (name === "phone" && getPhoneDigits(value).length !== 10)
+      return "Введите телефон полностью";
+    if (name === "telegram" && !/^@[a-zA-Z0-9_]{5,32}$/.test(value))
+      return "Укажите Telegram в формате @username";
+    if (name === "middleName") {
+      const participant = getParticipant(
+        input.closest<HTMLElement>("[data-participant-card]")!,
+      );
+      if (
+        [
+          participant.lastName,
+          participant.firstName,
+          participant.middleName,
+        ].join(" ").length > 250
+      ) {
+        return "Полное имя не должно превышать 250 символов";
+      }
+    }
+    if (input.validity.tooLong) return "Слишком длинное значение";
+    return "";
+  };
+
+  const updateFieldError = (input: HTMLInputElement) => {
+    const error = input
+      .closest("label")
+      ?.querySelector<HTMLElement>("[data-error-for]");
+    const message = touchedFields.has(input) ? getFieldError(input) : "";
+    if (error) error.textContent = message;
+    input.classList.toggle("is-invalid", Boolean(message));
+    input.setAttribute("aria-invalid", String(Boolean(message)));
+  };
+
+  const updateConsentError = (input: HTMLInputElement) => {
+    const error = form?.querySelector<HTMLElement>(
+      `[data-consent-error="${input.name}"]`,
+    );
+    const message =
+      touchedConsents.has(input) && !input.checked
+        ? "Необходимо ваше согласие"
+        : "";
+    if (error) error.textContent = message;
+    input.classList.toggle("is-invalid", Boolean(message));
+    input.setAttribute("aria-invalid", String(Boolean(message)));
+  };
+
+  const isParticipantValid = (card: HTMLElement) =>
+    Array.from(card.querySelectorAll<HTMLInputElement>("[data-field]")).every(
+      (input) => !getFieldError(input),
+    );
+
+  let teamTouched = false;
+
+  const updateFormState = () => {
+    if (!form || !addButton || !submitButton || !cyberFields || !devsecopsNote)
+      return;
+
+    const isDevSecOps = selectedValue("competition") === "devsecops";
+    cyberFields.hidden = isDevSecOps;
+    devsecopsNote.hidden = !isDevSecOps;
+
+    const teamNameInput = form.elements.namedItem(
+      "teamName",
+    ) as HTMLInputElement;
+    updateFieldError(teamNameInput);
+    const teamSelected = Boolean(selectedValue("team"));
+    const teamError = form.querySelector<HTMLElement>("[data-team-error]");
+    if (teamError)
+      teamError.textContent =
+        !teamSelected && teamTouched ? "Выберите команду" : "";
+
+    const currentCards = participantCards();
+    addButton.disabled = currentCards.length >= 5;
+    const savedCount = currentCards.filter(
+      (card) => card.dataset.saved === "true",
+    ).length;
+    currentCards.forEach((card, index) => {
+      const toggle = card.querySelector<HTMLButtonElement>(
+        "[data-toggle-participant]",
+      );
+      const remove = card.querySelector<HTMLButtonElement>(
+        "[data-remove-participant]",
+      );
+      const edit = card.querySelector<HTMLButtonElement>(
+        "[data-edit-participant]",
+      );
+      const fields = card.querySelector<HTMLElement>(
+        "[data-participant-fields]",
+      );
+      const inputs = Array.from(
+        card.querySelectorAll<HTMLInputElement>("[data-field]"),
+      );
+      inputs.forEach(updateFieldError);
+      const participant = getParticipant(card);
+      const fullName = [participant.lastName, participant.firstName]
+        .filter(Boolean)
+        .join(" ");
+      const number = index + 1;
+      toggle!.textContent =
+        card.dataset.saved === "true" && fullName
+          ? `${number}: ${fullName}`
+          : `Участник ${number}`;
+      toggle!.setAttribute("aria-expanded", String(!fields!.hidden));
+      remove!.hidden = index === 0 || savedCount < 2;
+      remove!.disabled = remove!.hidden;
+      edit!.hidden = card.dataset.saved !== "true";
+    });
+
+    const consents = Array.from(
+      form.querySelectorAll<HTMLInputElement>(
+        'input[type="checkbox"][required]',
+      ),
+    );
+    consents.forEach(updateConsentError);
+    form
+      .querySelectorAll<HTMLInputElement>('input[name="team"]')
+      .forEach((input) =>
+        input.setAttribute(
+          "aria-invalid",
+          String(!teamSelected && teamTouched),
+        ),
+      );
+    const consentsValid = consents.every((input) => input.checked);
+    submitButton.disabled =
+      submitting ||
+      isDevSecOps ||
+      Boolean(getFieldError(teamNameInput)) ||
+      !teamSelected ||
+      currentCards.length < 4 ||
+      currentCards.some(
+        (card) => card.dataset.saved !== "true" || !isParticipantValid(card),
+      ) ||
+      !consentsValid;
+  };
+
+  const addParticipant = (focus = true) => {
+    if (!cards || !template || participantCards().length >= 5) return;
+    const fragment = template.content.cloneNode(true) as DocumentFragment;
+    const participantId = ++nextParticipantId;
+    fragment
+      .querySelectorAll<HTMLInputElement>("[data-field]")
+      .forEach((input) => {
+        const error = input
+          .closest("label")
+          ?.querySelector<HTMLElement>("[data-error-for]");
+        if (error) {
+          error.id = `participant-${participantId}-${input.dataset.field}-error`;
+          input.setAttribute("aria-describedby", error.id);
+        }
+      });
+    cards.append(fragment);
+    updateFormState();
+    if (focus) {
+      cards.lastElementChild
+        ?.querySelector<HTMLInputElement>("[data-field]")
+        ?.focus();
+    }
+  };
+
+  addParticipant(false);
+
+  form?.addEventListener(
+    "focus",
+    (event) => {
+      const input = event.target;
+      if (
+        input instanceof HTMLInputElement &&
+        input.dataset.field === "phone" &&
+        !input.value
+      ) {
+        input.value = "+7";
+        input.setSelectionRange(2, 2);
+      }
+      if (
+        input instanceof HTMLInputElement &&
+        input.dataset.field === "telegram" &&
+        !input.value
+      ) {
+        input.value = "@";
+        input.setSelectionRange(1, 1);
+      }
+    },
+    true,
+  );
+  form?.addEventListener(
+    "blur",
+    (event) => {
+      const input = event.target;
+      if (
+        input instanceof HTMLInputElement &&
+        input.dataset.field === "phone" &&
+        !getPhoneDigits(input.value)
+      ) {
+        input.value = "";
+      }
+      if (
+        input instanceof HTMLInputElement &&
+        input.dataset.field === "telegram" &&
+        input.value === "@"
+      ) {
+        input.value = "";
+      }
+    },
+    true,
+  );
+  addButton?.addEventListener("click", () => {
+    addParticipant(true);
+  });
+  form?.addEventListener("input", (event) => {
+    const target = event.target;
+    if (target instanceof HTMLInputElement) {
+      if (target.dataset.field === "phone") {
+        const beforeCursor = target.value
+          .slice(0, target.selectionStart ?? 0)
+          .replace(/\D/g, "")
+          .replace(/^[78]/, "").length;
+        target.value = formatPhone(target.value);
+        let cursorPosition = 2;
+        let digitsAtCursor = 0;
+        for (let index = 2; index < target.value.length; index += 1) {
+          if (/\d/.test(target.value[index])) digitsAtCursor += 1;
+          if (digitsAtCursor >= beforeCursor) {
+            cursorPosition = index + 1;
+            break;
+          }
+          cursorPosition = index + 1;
+        }
+        target.setSelectionRange(cursorPosition, cursorPosition);
+      }
+      if (target.dataset.field === "telegram") {
+        const handleCharactersBeforeCursor = target.value
+          .slice(0, target.selectionStart ?? 0)
+          .replace(/^@/, "")
+          .replace(/[^a-zA-Z0-9_]/g, "").length;
+        target.value = formatTelegram(target.value);
+        const cursorPosition = 1 + handleCharactersBeforeCursor;
+        target.setSelectionRange(cursorPosition, cursorPosition);
+      }
+      const card = target.closest<HTMLElement>("[data-participant-card]");
+      if (card && card.dataset.saved === "true") {
+        card.dataset.saved = "false";
+        const fields = card.querySelector<HTMLElement>(
+          "[data-participant-fields]",
+        );
+        if (fields) fields.hidden = false;
+      }
+    }
+    updateFormState();
+  });
+  form?.addEventListener("change", updateFormState);
+  form?.addEventListener("focusout", (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement)) return;
+    if (target.type === "checkbox") {
+      touchedConsents.add(target);
+    } else if (target.name === "team") {
+      teamTouched = true;
+    } else {
+      touchedFields.add(target);
+    }
+    updateFormState();
+  });
+
+  form?.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const button = target.closest<HTMLButtonElement>("button");
+    if (!button) return;
+    const card = button.closest<HTMLElement>("[data-participant-card]");
+    if (!card) return;
+
+    if (button.matches("[data-remove-participant]")) {
+      const participants = participantCards();
+      const savedCount = participants.filter(
+        (participant) => participant.dataset.saved === "true",
+      ).length;
+      if (card !== participants[0] && savedCount >= 2) card.remove();
+      updateFormState();
+    } else if (button.matches("[data-toggle-participant]")) {
+      const fields = card.querySelector<HTMLElement>(
+        "[data-participant-fields]",
+      );
+      if (fields) {
+        const opening = fields.hidden;
+        fields.hidden = !fields.hidden;
+        if (opening && card.dataset.saved === "true")
+          card.dataset.saved = "false";
+      }
+      updateFormState();
+    } else if (button.matches("[data-edit-participant]")) {
+      card.dataset.saved = "false";
+      const fields = card.querySelector<HTMLElement>(
+        "[data-participant-fields]",
+      );
+      fields!.hidden = false;
+      fields!.querySelector<HTMLInputElement>("[data-field]")?.focus();
+      updateFormState();
+    } else if (button.matches("[data-save-participant]")) {
+      const inputs = Array.from(
+        card.querySelectorAll<HTMLInputElement>("[data-field]"),
+      );
+      inputs.forEach((input) => touchedFields.add(input));
+      updateFormState();
+      const invalidInput = inputs.find((input) => getFieldError(input));
+      if (invalidInput) {
+        invalidInput.focus();
+        return;
+      }
+      if (!isParticipantValid(card)) {
+        return;
+      }
+      card.dataset.saved = "true";
+      const fields = card.querySelector<HTMLElement>(
+        "[data-participant-fields]",
+      );
+      fields!.hidden = true;
+      updateFormState();
+    }
+  });
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!form || !submitButton || !status || submitButton.disabled) return;
+
+    const members = participantCards().map(getParticipant);
+    const team = selectedValue("team");
+    const consent = (name: string) =>
+      (form.elements.namedItem(name) as HTMLInputElement).checked;
+    submitting = true;
+    submitButton.textContent = "Отправка…";
+    status.textContent = "";
+    updateFormState();
+
+    try {
+      const response = await fetch("/api/contest-registration", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          team,
+          teamName: (
+            form.elements.namedItem("teamName") as HTMLInputElement
+          ).value.trim(),
+          participants: members.map((member) => ({
+            ...member,
+            phone: `+7${(member.phone ?? "").replace(/\D/g, "").replace(/^[78]/, "")}`,
+          })),
+          personalConsent: consent("personalConsent"),
+          participantConsent: consent("participantConsent"),
+          marketingConsent: consent("marketingConsent"),
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok)
+        throw new Error(result.message || "Не удалось отправить заявку");
+
+      const emails = [
+        ...new Set(members.map((member) => member.email.toLowerCase())),
+      ];
+      const subscriptions = await Promise.all(
+        emails.map(async (email) => {
+          try {
+            const subscription = await fetch("/api/notisend", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email, list: "contest" }),
+            });
+            return subscription.ok;
+          } catch {
+            return false;
+          }
+        }),
+      );
+      const mailingFailed = subscriptions.some((subscribed) => !subscribed);
+      form.hidden = true;
+      status.textContent = mailingFailed
+        ? "Заявка принята. Не удалось подписать на рассылку всех участников."
+        : "Заявка принята. Подтверждение и дальнейшие инструкции придут на электронную почту участников.";
+    } catch (error) {
+      status.textContent =
+        error instanceof Error
+          ? error.message
+          : "Не удалось отправить заявку. Попробуйте ещё раз.";
+    } finally {
+      submitting = false;
+      submitButton.textContent = "Подать заявку";
+      updateFormState();
+    }
+  });
+
+  updateFormState();
+</script>

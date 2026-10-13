@@ -1,15 +1,19 @@
 ---
-import { WhoAreWeExpecting as titles } from "@/entities/WhoAreWeExpecting";
-import ExpectBlock from "../ui/blocks/ExpectBlock.astro";
+import { WhoAreWeExpecting as titles } from "@entities/WhoAreWeExpecting";
+import ExpectBlock from "@components/ui/blocks/ExpectBlock.astro";
 ---
 
-<section class="splide overflow-hidden" aria-label="Кого ждём?">
+<section
+  class="splide overflow-hidden"
+  aria-label="Кого ждём?"
+  data-who-are-we-slider
+>
   <div class="splide__track overflow-hidden">
     <ul class="splide__list flex flex-nowrap gap-3 lg:gap-4">
       {
-        titles.map((titles) => (
+        titles.map((item) => (
           <li class="splide__slide min-h-57.5 min-w-57.5 lg:max-h-82 lg:max-w-82">
-            <ExpectBlock title={titles.title} />
+            <ExpectBlock title={item.title} />
           </li>
         ))
       }
@@ -19,13 +23,14 @@ import ExpectBlock from "../ui/blocks/ExpectBlock.astro";
 
 <script>
   import Splide from "@splidejs/splide";
-  document.addEventListener("DOMContentLoaded", function () {
-    var splide = new Splide(".splide", {
-      perMove: 1,
-      pagination: false,
-      arrows: false,
-      live: false,
+  document
+    .querySelectorAll<HTMLElement>("[data-who-are-we-slider]")
+    .forEach((element) => {
+      new Splide(element, {
+        perMove: 1,
+        pagination: false,
+        arrows: false,
+        live: false,
+      }).mount();
     });
-    splide.mount();
-  });
 </script>

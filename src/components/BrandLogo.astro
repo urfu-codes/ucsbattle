@@ -1,0 +1,43 @@
+---
+import EndowmentLogo from "@assets/logos/logo_endowment.svg";
+import UrfuLogo from "@assets/logos/logo_urfu.svg";
+import UcsbLogo from "@assets/logos/ucsb.svg";
+import { Image } from "astro:assets";
+---
+
+<a
+  href="/"
+  aria-label="На главную"
+  class="flex w-fit items-center gap-[1.16rem] min-[72rem]:gap-6"
+>
+  <Image
+    src={UrfuLogo}
+    alt=""
+    width={203}
+    height={80}
+    class="h-[1.9375rem] w-[4.91rem] object-contain min-[72rem]:h-10 min-[72rem]:w-[6.34rem]"
+    loading="eager"
+    decoding="async"
+    draggable="false"
+  />
+  <Image
+    src={EndowmentLogo}
+    alt=""
+    width={49}
+    height={31}
+    class="h-[1.9375rem] w-[3.04rem] object-contain min-[72rem]:h-10 min-[72rem]:w-[3.93rem]"
+    loading="eager"
+    decoding="async"
+    draggable="false"
+  />
+  <Image
+    src={UcsbLogo}
+    alt=""
+    width={258}
+    height={80}
+    class="h-[1.9375rem] w-[4.16rem] object-contain min-[72rem]:h-10 min-[72rem]:w-[5.375rem]"
+    loading="eager"
+    decoding="async"
+    draggable="false"
+  />
+</a>

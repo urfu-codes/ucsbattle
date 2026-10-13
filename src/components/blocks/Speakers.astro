@@ -1,0 +1,91 @@
+---
+import Frame from "@assets/images/frame.svg";
+import Section from "@components/blocks/Section.astro";
+import ButtonFilledDownload from "@components/buttons/ButtonFilledDownload.astro";
+import { Speakers } from "@entities/Speakers";
+import { Image } from "astro:assets";
+---
+
+<Section
+  id="speakers"
+  class="py-10 sm:bg-[radial-gradient(ellipse_at_bottom_right,var(--color-blue)_0%,transparent_60%)] lg:py-20"
+>
+  <div class="grid min-w-0 gap-8 lg:gap-10">
+    <div class="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-start">
+      <div class="grid gap-4">
+        <h2
+          class="font-hooskai text-[clamp(1.75rem,1rem+3.3vw,4rem)] leading-[100%] tracking-[-5%] text-wrap uppercase"
+        >
+          Программа и спикеры
+        </h2>
+        <p class="max-w-md text-xl leading-[140%] lg:max-w-xl">
+          Программа формируется. Здесь появится расписание дискуссий, воркшопов
+          и встреч с экспертами.
+        </p>
+      </div>
+      <ButtonFilledDownload name="Скачать программу" href="#" />
+    </div>
+
+    <section
+      class="splide min-w-0"
+      aria-label="Спикеры фестиваля"
+      data-speakers
+    >
+      <div class="splide__track overflow-hidden">
+        <ul class="splide__list flex flex-nowrap">
+          {
+            Speakers.map(({ photo, company, name, position }) => (
+              <li class="splide__slide shrink-0">
+                <figure class="grid gap-4 select-none">
+                  <div class="relative aspect-427/468 overflow-hidden rounded-tr-[2.5rem] rounded-bl-[2.5rem] border-2 border-green">
+                    <Image
+                      src={photo}
+                      alt={name}
+                      class="size-full object-cover object-top"
+                      decoding="async"
+                      loading="eager"
+                      draggable="false"
+                    />
+                    <Image
+                      src={Frame}
+                      alt=""
+                      class="pointer-events-none absolute inset-0 size-full"
+                      decoding="async"
+                      loading="eager"
+                      draggable="false"
+                    />
+                  </div>
+                  <figcaption class="grid gap-1">
+                    <span class="text-sm text-white/50">{company}</span>
+                    <span class="text-xl font-medium lg:text-2xl">{name}</span>
+                    <span class="text-sm text-white/50">{position}</span>
+                  </figcaption>
+                </figure>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </div>
+</Section>
+
+<script>
+  import Splide from "@splidejs/splide";
+  document
+    .querySelectorAll<HTMLElement>("[data-speakers]")
+    .forEach((element) => {
+      new Splide(element, {
+        perPage: 3,
+        gap: "1rem",
+        perMove: 1,
+        pagination: false,
+        arrows: false,
+        live: false,
+        breakpoints: {
+          1023: { perPage: 2 },
+          639: { perPage: 1, gap: "0.75rem", padding: { right: "3rem" } },
+        },
+      }).mount();
+    });
+</script>

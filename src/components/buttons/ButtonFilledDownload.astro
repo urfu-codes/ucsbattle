@@ -1,14 +1,58 @@
 ---
-import ButtonFilled from "@/components/ui/buttons/ButtonFilled.astro";
+import ButtonFilled from "@components/ui/buttons/ButtonFilled.astro";
 import { Download } from "@lucide/astro";
 
 interface Props {
   name: string;
-  href: string;
+  href?: string;
+  disabled?: boolean;
+  title?: string;
+  compact?: boolean;
+  class?: string;
 }
-const { name, href } = Astro.props;
+const {
+  name,
+  href,
+  disabled = false,
+  title,
+  compact = false,
+  class: className,
+} = Astro.props;
 ---
 
-<ButtonFilled name={name} href={href} download={true}>
-  <Download slot="icon" width={20} height={20} />
-</ButtonFilled>
+{
+  href && !disabled ? (
+    <ButtonFilled
+      name={name}
+      href={href}
+      download={true}
+      class:list={[
+        compact && "rounded-tr-xl! rounded-bl-xl! px-3! py-2!",
+        className,
+      ]}
+      labelClass={compact ? "gap-1! text-xs" : undefined}
+    >
+      <Download
+        slot="icon"
+        width={compact ? 16 : 20}
+        height={compact ? 16 : 20}
+      />
+    </ButtonFilled>
+  ) : (
+    <button
+      type="button"
+      disabled
+      title={title}
+      class:list={[
+        "grid h-fit w-fit grid-flow-col items-center bg-green text-black opacity-80 disabled:cursor-not-allowed",
+        compact
+          ? "gap-1 rounded-tr-xl rounded-bl-xl px-3 py-2 text-xs"
+          : "gap-2.5 rounded-tr-2xl rounded-bl-2xl px-5 py-4",
+        className,
+      ]}
+    >
+      <Download size={compact ? 16 : 20} aria-hidden="true" />
+      {name}
+    </button>
+  )
+}

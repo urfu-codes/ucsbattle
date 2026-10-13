@@ -1,0 +1,284 @@
+---
+import CloseIcon from "@assets/icons/close.svg";
+import MenuIcon from "@assets/icons/menu.svg";
+import BrandLogo from "@components/BrandLogo.astro";
+import { Image } from "astro:assets";
+
+const navLinks = [
+  { label: "Выбрать соревнование", href: "#competitions" },
+  { label: "Расписание", href: "#schedule" },
+  { label: "Призы", href: "#prizes" },
+  { label: "FAQ", href: "#faq" },
+] as const;
+---
+
+<header class="contest-header fixed inset-x-0 top-0 z-30" data-contest-header>
+  <div
+    class="mx-auto flex h-20 w-full max-w-350 items-center justify-between px-6 sm:px-8 lg:h-22 lg:px-10"
+  >
+    <BrandLogo />
+
+    <nav
+      aria-label="Навигация по соревнованиям"
+      class="hidden items-center gap-6 lg:flex"
+    >
+      {
+        navLinks.map(({ label, href }) => (
+          <a class="contest-nav-link" href={href}>
+            {label}
+          </a>
+        ))
+      }
+      <a class="contest-header-cta" href="/#registration">Подать заявку</a>
+    </nav>
+
+    <button
+      type="button"
+      data-contest-menu-open
+      aria-label="Открыть меню соревнований"
+      aria-expanded="false"
+      aria-controls="contest-mobile-menu"
+      class="grid size-6 place-items-center lg:hidden"
+    >
+      <Image
+        src={MenuIcon}
+        alt=""
+        width={24}
+        height={18}
+        loading="eager"
+        decoding="async"
+        draggable="false"
+      />
+    </button>
+  </div>
+</header>
+
+<div
+  id="contest-mobile-menu"
+  class="contest-mobile-menu"
+  data-contest-menu
+  aria-label="Меню соревнований"
+  aria-hidden="true"
+  inert
+>
+  <div class="contest-mobile-menu-inner">
+    <div class="flex h-20 items-center justify-between">
+      <BrandLogo />
+      <button
+        type="button"
+        data-contest-menu-close
+        aria-label="Закрыть меню соревнований"
+        class="grid size-6 place-items-center"
+      >
+        <Image
+          src={CloseIcon}
+          alt=""
+          width={19}
+          height={19}
+          loading="eager"
+          decoding="async"
+          draggable="false"
+        />
+      </button>
+    </div>
+    <nav
+      aria-label="Навигация по соревнованиям"
+      class="mt-10 grid justify-items-start gap-6"
+    >
+      {
+        navLinks.map(({ label, href }) => (
+          <a class="contest-mobile-link" href={href} data-contest-menu-link>
+            {label}
+          </a>
+        ))
+      }
+      <a
+        class="contest-header-cta mt-4"
+        href="/#registration"
+        data-contest-menu-link
+      >
+        Подать заявку
+      </a>
+    </nav>
+  </div>
+</div>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-contest-header]");
+  const menu = document.querySelector<HTMLElement>("[data-contest-menu]");
+  const openButton = document.querySelector<HTMLButtonElement>(
+    "[data-contest-menu-open]",
+  );
+  const closeButton = document.querySelector<HTMLButtonElement>(
+    "[data-contest-menu-close]",
+  );
+  const desktopBreakpoint = window.matchMedia("(min-width: 64rem)");
+
+  if (header && menu && openButton) {
+    const isOpen = () => menu.hasAttribute("data-open");
+    let previousScrollY = window.scrollY;
+    let frameId = 0;
+
+    const renderHeader = () => {
+      frameId = 0;
+      const currentScrollY = window.scrollY;
+      const isAtTop = currentScrollY <= 8;
+      const isScrollingDown = currentScrollY > previousScrollY;
+      const shouldHide =
+        !isOpen() && !isAtTop && isScrollingDown && currentScrollY > 24;
+
+      header.style.transform = shouldHide
+        ? "translate3d(0, -100%, 0)"
+        : "translate3d(0, 0, 0)";
+      header.classList.toggle("is-scrolled", !isAtTop);
+      previousScrollY = currentScrollY;
+    };
+
+    const setOpen = (open: boolean, restoreFocus = false) => {
+      menu.toggleAttribute("data-open", open);
+      menu.inert = !open;
+      menu.setAttribute("aria-hidden", String(!open));
+      openButton.setAttribute("aria-expanded", String(open));
+      document.documentElement.style.overflow = open ? "hidden" : "";
+
+      if (open) closeButton?.focus();
+      else if (restoreFocus) openButton.focus();
+    };
+
+    openButton.addEventListener("click", () => setOpen(true));
+    closeButton?.addEventListener("click", () => setOpen(false, true));
+    menu
+      .querySelectorAll<HTMLAnchorElement>("[data-contest-menu-link]")
+      .forEach((link) => link.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && isOpen()) setOpen(false, true);
+    });
+    desktopBreakpoint.addEventListener("change", (event) => {
+      if (event.matches && isOpen()) setOpen(false);
+    });
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!frameId) frameId = requestAnimationFrame(renderHeader);
+      },
+      { passive: true },
+    );
+    renderHeader();
+  }
+</script>
+
+<style>
+  .contest-header {
+    background: linear-gradient(180deg, rgb(0 0 0 / 48%), transparent);
+    transition:
+      transform 300ms ease,
+      background-color 300ms ease,
+      backdrop-filter 300ms ease;
+  }
+
+  .contest-header.is-scrolled {
+    background: rgb(0 0 0 / 75%);
+    backdrop-filter: blur(12px);
+  }
+
+  .contest-nav-link,
+  .contest-mobile-link {
+    color: white;
+    transition: color 180ms ease;
+    white-space: wrap;
+  }
+
+  .contest-nav-link {
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  .contest-nav-link:hover,
+  .contest-nav-link:focus-visible,
+  .contest-mobile-link:hover,
+  .contest-mobile-link:focus-visible {
+    color: var(--color-green);
+  }
+
+  .contest-header-cta {
+    display: inline-flex;
+    min-height: 2.625rem;
+    align-items: center;
+    justify-content: center;
+    border-top-right-radius: 1.25rem;
+    border-bottom-left-radius: 1.25rem;
+    background: var(--color-green);
+    padding-inline: 1rem;
+    color: black;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1;
+    transition: background-color 180ms ease;
+    white-space: nowrap;
+  }
+
+  .contest-header-cta:hover,
+  .contest-header-cta:focus-visible {
+    background: var(--color-green-hover);
+  }
+
+  .contest-mobile-menu {
+    position: fixed;
+    z-index: 40;
+    inset: 0;
+    display: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #000;
+  }
+
+  .contest-mobile-menu[data-open] {
+    display: block;
+  }
+
+  .contest-mobile-menu[data-open]::before {
+    position: absolute;
+    right: -24%;
+    bottom: -5%;
+    left: -24%;
+    height: 85%;
+    background: radial-gradient(
+      ellipse at 28% 84%,
+      rgb(19 93 220 / 72%) 0%,
+      rgb(19 93 220 / 34%) 40%,
+      transparent 96%
+    );
+    content: "";
+    filter: blur(4rem);
+    pointer-events: none;
+  }
+
+  .contest-mobile-menu-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 100%;
+    padding-inline: 1.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .contest-mobile-link {
+    font-size: 2rem;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 63.999rem) {
+    .contest-mobile-menu .contest-header-cta {
+      min-height: 3.5rem;
+      padding-inline: 1.25rem;
+      font-size: 1.125rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .contest-mobile-menu {
+      display: none !important;
+    }
+  }
+</style>

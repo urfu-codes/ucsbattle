@@ -1,0 +1,186 @@
+---
+import { Organizers } from "@/entities/Organizers";
+import Aims from "@assets/icons/3-aims.svg";
+import Section from "@components/blocks/Section.astro";
+import { ExpertPrizeCards } from "@entities/ExpertPrizes";
+import { Image } from "astro:assets";
+---
+
+<Section
+  class="relative isolate overflow-hidden bg-black text-white"
+  containerClass="xl:max-w-360 xl:!p-10"
+>
+  <div
+    class="expert-prizes-glow pointer-events-none absolute z-0"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="relative z-10">
+    <header class="grid gap-8 xl:grid-cols-[2fr_1fr] xl:gap-4">
+      <div>
+        <h2
+          class="font-hooskai text-[clamp(2rem,4.7vw,4rem)] leading-[1.15] uppercase"
+        >
+          Эксперты и призы
+        </h2>
+        <div
+          class="mt-6 grid max-w-2xl gap-4 text-base leading-[1.4] xl:text-2xl"
+        >
+          <p>
+            Сценарии и задания разрабатывают специалисты, которые каждый день
+            решают задачи в области информационной безопасности и безопасной
+            разработки.
+          </p>
+          <p>
+            Эксперты сопровождают соревнования, оценивают результаты и участвуют
+            в определении победителей.
+          </p>
+        </div>
+      </div>
+
+      <div class="relative xl:min-h-78">
+        <p class="text-2xl leading-[1.2] text-white/50 xl:text-[2.5rem]">
+          Задачи от индустрии, призы за результат
+        </p>
+        <Image
+          src={Aims}
+          alt=""
+          aria-hidden="true"
+          class="absolute top-43 left-[22%] hidden h-auto w-40 xl:block"
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+        />
+      </div>
+    </header>
+
+    <ul class="mt-12 grid gap-4 md:grid-cols-2 xl:mt-20">
+      {
+        ExpertPrizeCards.map((card) => (
+          <li>
+            <article class="prize-card relative min-h-124 overflow-hidden bg-white text-black xl:h-100 xl:min-h-0">
+              <div class="relative z-10 grid justify-items-start gap-2 p-4 sm:p-6">
+                <h3 class="text-2xl leading-[1.2] sm:text-3xl xl:text-[2.5rem]">
+                  {card.title}
+                </h3>
+                <p class="max-w-160 text-base leading-[1.4] sm:text-lg xl:text-2xl">
+                  {card.description}
+                </p>
+              </div>
+              <Image
+                src={card.image}
+                alt={card.imageAlt}
+                class:list={[
+                  "prize-art absolute h-auto object-contain",
+                  card.imageClass,
+                ]}
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+              />
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+
+    <section
+      aria-label="Организаторы"
+      class="mt-12 grid gap-3 sm:grid-cols-2 sm:gap-4 xl:mt-20"
+    >
+      {
+        Organizers.filter(({ organizer }) => organizer).map(
+          ({ logo, name }) => (
+            <div class="organizer-card relative grid min-h-44 place-items-center bg-white/20 p-4 xl:h-96 xl:min-h-0">
+              <span class="absolute top-3 left-3 text-xs text-white/50 xl:top-4 xl:left-4 xl:text-lg">
+                Организатор
+              </span>
+              <Image
+                src={logo}
+                alt={name}
+                class:list={[
+                  "organizer-logo h-auto max-w-full",
+                  name === "УЦСБ"
+                    ? "organizer-logo-ucsb"
+                    : "organizer-logo-urfu",
+                ]}
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+              />
+            </div>
+          ),
+        )
+      }
+    </section>
+  </div>
+</Section>
+
+<style>
+  .expert-prizes-glow {
+    top: 4rem;
+    right: -22rem;
+    width: 54rem;
+    height: 68rem;
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse at center,
+      rgb(190 24 57 / 0.78) 0%,
+      rgb(190 24 57 / 0) 70%
+    );
+    filter: blur(5rem);
+  }
+
+  .prize-art {
+    bottom: 0;
+  }
+
+  .prize-art-plane {
+    right: -8.9%;
+    width: 45%;
+  }
+
+  .prize-art-hat {
+    right: 0;
+    width: 44.5%;
+  }
+
+  .organizer-logo-urfu {
+    width: 7.6rem;
+  }
+
+  .organizer-logo-ucsb {
+    width: 9.6rem;
+  }
+
+  @media (min-width: 80rem) {
+    .organizer-logo-urfu {
+      width: 12.7rem;
+    }
+
+    .organizer-logo-ucsb {
+      width: 16.1rem;
+    }
+  }
+
+  @media (max-width: 39.999rem) {
+    .prize-art {
+      bottom: 1.25rem;
+      width: 75%;
+    }
+
+    .prize-art-plane {
+      right: -2%;
+    }
+
+    .prize-art-hat {
+      right: -2%;
+    }
+
+    .expert-prizes-glow {
+      top: 30rem;
+      right: -32rem;
+      height: 80rem;
+    }
+  }
+</style>

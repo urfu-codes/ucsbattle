@@ -1,0 +1,45 @@
+---
+import ButtonOutline from "@components/ui/buttons/ButtonOutline.astro";
+
+interface Props {
+  title: string;
+  subtitle: string;
+  description: string;
+  href?: string;
+}
+
+const { title, subtitle, description, href } = Astro.props;
+---
+
+<article
+  class="relative isolate flex min-h-100 flex-col justify-between gap-8 overflow-hidden bg-black p-4 text-white lg:min-h-120 lg:p-5"
+>
+  <div
+    class="contest-track-glow absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_right,var(--color-green)_0%,transparent_70%)] opacity-60 blur-2xl transition-opacity duration-300 ease-in"
+  >
+  </div>
+  <header class="grid gap-2">
+    <h3
+      class="font-hooskai text-[clamp(1.5rem,1.1rem+1.5vw,2rem)] leading-[100%] tracking-[-5%] uppercase"
+    >
+      {title}
+    </h3>
+    <p class="text-sm leading-[140%] text-white/50">{subtitle}</p>
+  </header>
+  <div class="grid justify-items-start gap-3">
+    <p class="text-lg leading-[140%]">{description}</p>
+    {href && <ButtonOutline name="Подробнее" href={href} compact />}
+  </div>
+</article>
+
+<style>
+  @media (min-width: 64rem) and (hover: hover) {
+    .contest-track-glow {
+      opacity: 0;
+    }
+
+    article:hover .contest-track-glow {
+      opacity: 1;
+    }
+  }
+</style>

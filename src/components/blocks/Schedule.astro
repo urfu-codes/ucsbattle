@@ -1,0 +1,78 @@
+---
+import ScheduleBackground from "@assets/images/schedule.webp";
+import Section from "@components/blocks/Section.astro";
+import ButtonFilledDownload from "@components/buttons/ButtonFilledDownload.astro";
+import { ScheduleItems } from "@entities/Schedule";
+import { Image } from "astro:assets";
+---
+
+<Section
+  id="schedule"
+  fullHeight
+  class="relative isolate overflow-hidden text-white"
+>
+  <Image
+    src={ScheduleBackground}
+    alt=""
+    class="absolute inset-0 z-0 size-full object-cover"
+    decoding="async"
+    loading="lazy"
+    draggable="false"
+  />
+  <div class="relative z-10 grid gap-8 sm:gap-10">
+    <h2
+      class="max-w-160 font-hooskai text-[clamp(1.75rem,1.1rem+2.8vw,4rem)] leading-[1.05] uppercase"
+    >
+      РАСПИСАНИЕ<br />КИБЕРУЧЕНИЙ:
+    </h2>
+    <ul class="schedule-grid gap-3">
+      {
+        ScheduleItems.map((item) => (
+          <li
+            class="schedule-item flex min-h-32 flex-col justify-between gap-4 bg-black/50 px-4 py-6 md:min-h-16"
+            data-span={item.span}
+          >
+            <p
+              data-typograf="off"
+              class="text-lg leading-tight text-white/60 xl:text-2xl"
+            >
+              {item.date}
+            </p>
+            <p class="text-lg leading-tight xl:text-3xl">{item.title}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <ButtonFilledDownload
+      name="Скачать PDF"
+      disabled
+      title="Файл расписания ещё не добавлен"
+    />
+  </div>
+</Section>
+
+<style>
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (min-width: 40rem) {
+    .schedule-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: minmax(12rem, auto) minmax(28rem, auto);
+    }
+
+    .schedule-item[data-span="3"] {
+      grid-column: span 3;
+    }
+
+    .schedule-item[data-span="4"] {
+      grid-column: span 4;
+    }
+
+    .schedule-item[data-span="5"] {
+      grid-column: span 5;
+    }
+  }
+</style>
