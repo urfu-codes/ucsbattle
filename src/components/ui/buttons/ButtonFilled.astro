@@ -5,8 +5,16 @@ interface Props {
   download?: boolean;
   labelClass?: string;
   class?: string;
+  target?: string;
 }
-const { name, href, download, labelClass, class: className } = Astro.props;
+const {
+  name,
+  href,
+  download,
+  labelClass,
+  class: className,
+  target,
+} = Astro.props;
 ---
 
 <a
@@ -15,6 +23,7 @@ const { name, href, download, labelClass, class: className } = Astro.props;
     "grid h-fit w-fit rounded-tr-2xl rounded-bl-2xl bg-green px-5 py-4 transition-colors ease-in select-none hover:cursor-pointer hover:bg-green-hover hover:transition-colors hover:ease-in",
     className,
   ]}
+  {...target ? { target } : {}}
   {...download ? { download } : {}}
 >
   <button

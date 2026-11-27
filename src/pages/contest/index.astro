@@ -1,15 +1,14 @@
 ---
+import HeroPills from "@/components/blocks/HeroPills.astro";
 import Aims from "@assets/icons/3-aims.svg";
 import Arc from "@assets/images/arc.svg";
 import ContestBackground from "@assets/images/contests.webp";
 import ContestHeader from "@components/ContestHeader.astro";
-import ContestRegistration from "@components/blocks/ContestRegistration.astro";
 import CyberExercises from "@components/blocks/CyberExercises.astro";
 import DevSecOpsChallenge from "@components/blocks/DevSecOpsChallenge.astro";
 import ExpertPrizes from "@components/blocks/ExpertPrizes.astro";
 import Faq from "@components/blocks/Faq.astro";
 import Footer from "@components/blocks/Footer.astro";
-import HeroPills from "@components/blocks/HeroPills.astro";
 import HowItWas from "@components/blocks/HowItWas.astro";
 import ParticipationSteps from "@components/blocks/ParticipationSteps.astro";
 import Schedule from "@components/blocks/Schedule.astro";
@@ -23,7 +22,7 @@ import Layout from "@layouts/Layout.astro";
 import { Image } from "astro:assets";
 
 const SEO = {
-  title: "Соревнования — Киберучения УрФУ 2026",
+  title: "Соревновательный трек — Уральский фестиваль кибербезопасности 2026",
   description:
     "Киберучения и DevSecOps Challenge для студентов, готовых проверить свои навыки на реальных задачах кибербезопасности и безопасной разработки.",
   keywords:
@@ -124,7 +123,26 @@ const SEO = {
     <ParticipationSteps />
     <ExpertPrizes />
 
-    <ContestRegistration />
+    <Section id="registration">
+      <div class="grid gap-10 lg:gap-14">
+        <div class="grid gap-6 lg:grid-cols-[1fr_25rem] lg:items-start">
+          <div class="grid gap-5">
+            <h2
+              class="font-hooskai text-[2rem] leading-none uppercase lg:text-[4rem]"
+            >
+              Регистрация
+            </h2>
+            <p class="max-w-180 text-lg leading-[1.4] lg:text-2xl">
+              Набор команд на соревнования закрыт. <br />Спасибо всем, кто подал
+              заявку, следите за новостями на сайте и в социальных сетях.
+            </p>
+          </div>
+          <p class="text-2xl leading-tight text-white/50 lg:text-[2.5rem]">
+            Ждем вас на&nbsp;фестивале!
+          </p>
+        </div>
+      </div>
+    </Section>
     <HowItWas />
     <Faq items={ContestFaq} />
   </main>

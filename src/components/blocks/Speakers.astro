@@ -1,13 +1,10 @@
 ---
-import Frame from "@assets/images/frame.svg";
 import Section from "@components/blocks/Section.astro";
 import ButtonFilledDownload from "@components/buttons/ButtonFilledDownload.astro";
-import { Speakers } from "@entities/Speakers";
-import { Image } from "astro:assets";
 ---
 
 <Section
-  id="speakers"
+  id="program"
   class="py-10 sm:bg-[radial-gradient(ellipse_at_bottom_right,var(--color-blue)_0%,transparent_60%)] lg:py-20"
 >
   <div class="grid min-w-0 gap-8 lg:gap-10">
@@ -16,16 +13,18 @@ import { Image } from "astro:assets";
         <h2
           class="font-hooskai text-[clamp(1.75rem,1rem+3.3vw,4rem)] leading-[100%] tracking-[-5%] text-wrap uppercase"
         >
-          Программа и спикеры
+          Программа {/* и спикеры */}
         </h2>
         <p class="max-w-md text-xl leading-[140%] lg:max-w-xl">
-          Программа формируется. Здесь появится расписание дискуссий, воркшопов
-          и встреч с экспертами.
+          Приходите на Уральский фестиваль кибербезопасности, чтобы узнать о
+          современных угрозах и способах защиты от них, познакомиться с
+          экспертами и попробовать себя в роли киберследователя
         </p>
       </div>
-      <ButtonFilledDownload name="Скачать программу" href="#" />
+      <ButtonFilledDownload name="Скачать программу" href="/docs/program.pdf" />
     </div>
-
+    {
+      /*
     <section
       class="splide min-w-0"
       aria-label="Спикеры фестиваля"
@@ -66,11 +65,12 @@ import { Image } from "astro:assets";
           }
         </ul>
       </div>
-    </section>
+    </section> */
+    }
   </div>
 </Section>
 
-<script>
+<!-- <script>
   import Splide from "@splidejs/splide";
   document
     .querySelectorAll<HTMLElement>("[data-speakers]")
@@ -88,4 +88,4 @@ import { Image } from "astro:assets";
         },
       }).mount();
     });
-</script>
+</script> -->

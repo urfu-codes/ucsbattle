@@ -47,15 +47,18 @@ import { Plus } from "@lucide/astro";
               href="#cyber-exercises">Какую команду выбрать?</a
             >
           </legend>
-          <div class="grid gap-3 sm:grid-cols-2">
+          <div class="grid gap-3">
             <label class="choice-card">
-              <input type="radio" name="team" value="Red Team" required />
-              <span>Red Team</span>
-            </label>
-            <label class="choice-card">
-              <input type="radio" name="team" value="Blue Team" required />
+              <input
+                type="radio"
+                name="team"
+                value="Blue Team"
+                checked
+                required
+              />
               <span>Blue Team</span>
             </label>
+            <p class="text-sm text-white/50">Набор Red Team завершён</p>
           </div>
         </fieldset>
 

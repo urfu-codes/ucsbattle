@@ -65,7 +65,7 @@ import { Image } from "astro:assets";
         Organizers.map(({ logo, name, organizer, class: span }) => (
           <li
             class:list={[
-              "relative grid h-32 place-items-center bg-white/20 p-6 lg:h-44",
+              "relative grid min-h-32 place-items-center bg-white/20 p-6",
               organizer && "h-40 lg:h-52",
               span,
             ]}
